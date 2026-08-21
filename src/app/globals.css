@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Denis Cercasin — Portfolio Design System
+   --------------------------------------------------------------------------
+   A warm, editorial, near-monochrome system. Ink on paper, hairline rules,
+   a single restrained terracotta accent used sparingly for interaction.
+   All visual decisions live here as tokens so they can be reconciled against
+   the source Figma file in one place.
+   ========================================================================== */
+
+@theme {
+  /* ---- Color: warm neutral scale (greige, not cold gray) ---- */
+  --color-paper: #f6f5f1; /* app background */
+  --color-paper-raised: #fbfaf7; /* cards / raised surfaces */
+  --color-paper-sunken: #eeece5; /* wells, code blocks */
+
+  --color-neutral-50: #f6f5f1;
+  --color-neutral-100: #efede7;
+  --color-neutral-200: #e4e1d8; /* hairline border */
+  --color-neutral-300: #d3cfc3;
+  --color-neutral-400: #b4af9f;
+  --color-neutral-500: #8a867a; /* muted text / captions */
+  --color-neutral-600: #6b6759;
+  --color-neutral-700: #57544b; /* secondary text */
+  --color-neutral-800: #363429;
+  --color-neutral-900: #1e1c15;
+  --color-neutral-950: #16150f; /* ink / primary text */
+
+  --color-ink: #16150f;
+  --color-ink-soft: #57544b;
+  --color-ink-muted: #8a867a;
+  --color-hairline: #e4e1d8;
+  --color-hairline-strong: #d3cfc3;
+
+  /* ---- Color: single restrained accent (terracotta / sienna) ---- */
+  --color-accent: #a6482b;
+  --color-accent-hover: #8f3d24;
+  --color-accent-tint: #f0e6df;
+
+  /* ---- Typography: families (bound to next/font variables) ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono: var(--font-jbmono), ui-monospace, "SF Mono", "Menlo", monospace;
+
+  /* ---- Typography: editorial scale (fluid) ---- */
+  --text-hero: clamp(2.85rem, 1.6rem + 5.6vw, 6rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 400;
+
+  --text-display-1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --text-display-1--line-height: 1.03;
+  --text-display-1--letter-spacing: -0.025em;
+  --text-display-1--font-weight: 400;
+
+  --text-display-2: clamp(1.85rem, 1.3rem + 2.4vw, 2.9rem);
+  --text-display-2--line-height: 1.08;
+  --text-display-2--letter-spacing: -0.02em;
+  --text-display-2--font-weight: 400;
+
+  --text-title: clamp(1.4rem, 1.15rem + 1.1vw, 1.9rem);
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 400;
+
+  --text-subtitle: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  --text-subtitle--line-height: 1.35;
+  --text-subtitle--letter-spacing: -0.01em;
+
+  --text-body-lg: 1.1875rem;
+  --text-body-lg--line-height: 1.7;
+  --text-body-lg--letter-spacing: -0.006em;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.11em;
+
+  /* ---- Spacing rhythm (section-level) ---- */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --spacing-section-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+
+  /* ---- Container widths ---- */
+  --container-prose: 44rem; /* ~68ch reading measure */
+  --container-content: 72rem;
+  --container-wide: 82rem;
+
+  /* ---- Radii (small, editorial) ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows (whisper-soft, used only on lift) ---- */
+  --shadow-xs: 0 1px 2px rgba(22, 21, 15, 0.04);
+  --shadow-sm: 0 2px 8px rgba(22, 21, 15, 0.05);
+  --shadow-md: 0 10px 34px -12px rgba(22, 21, 15, 0.14);
+  --shadow-lg: 0 24px 60px -20px rgba(22, 21, 15, 0.18);
+
+  /* ---- Motion: durations & easing ---- */
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-duration-fast: 150ms;
+  --animate-duration-base: 260ms;
+  --animate-duration-slow: 460ms;
+  --animate-duration-slower: 760ms;
+}
+
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* Section-to-section snap for full-height panels (opt-in per section via
+       .snap-section). Harmless on pages without snap targets. Offset the sticky
+       header so snapped/anchored content never hides beneath it. */
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+
+  /* Numbers align in tabular contexts (metadata, CV, indexes) */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible, generous focus ring for keyboard users only */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Respect reduced-motion globally as a safety net; components also gate. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Reusable primitives (kept as plain CSS so server components stay lean)
+   ========================================================================== */
+@layer components {
+  /* Mono eyebrow / metadata label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  /* Animated inline text link: underline draws in on hover/focus */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size var(--animate-duration-base) var(--ease-out-quart);
+    padding-bottom: 1px;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Standing underline that retracts on hover (for nav / persistent links) */
+  .link-retract {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    transition: background-size var(--animate-duration-base) var(--ease-out-quart);
+    padding-bottom: 1px;
+  }
+  .link-retract:hover,
+  .link-retract:focus-visible {
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+
+  /* Hairline divider */
+  .rule {
+    height: 1px;
+    background-color: var(--color-hairline);
+  }
+
+  /* Full-height landing panel that snaps into place when scrolled near. */
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    min-height: calc(100svh - 5rem);
+  }
+
+  /* Hide the native scrollbar on custom sliders (motion is driven by scroll). */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-underline,
+  .link-retract {
+    transition: none;
+  }
+}
+
+/* Scroll cue: a gentle vertical drift for the "next section" arrow. */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.3rem);
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 1.8s var(--ease-in-out, ease-in-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Editorial prose (article & case-study body copy)
+   ========================================================================== */
+.prose {
+  color: var(--color-ink);
+  font-size: var(--text-body-lg);
+  line-height: 1.75;
+  max-width: var(--container-prose);
+}
+.prose > * + * {
+  margin-top: 1.5em;
+}
+.prose h2 {
+  font-size: var(--text-display-2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 2.4em;
+  margin-bottom: 0.1em;
+}
+.prose h3 {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  margin-top: 1.8em;
+  margin-bottom: 0.1em;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  color: var(--color-neutral-800);
+}
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  transition: text-decoration-color var(--animate-duration-base) ease;
+}
+.prose a:hover {
+  text-decoration-color: var(--color-accent);
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.35em;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose ul {
+  list-style: none;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.72em;
+  width: 6px;
+  height: 1px;
+  background: var(--color-accent);
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose blockquote {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--color-ink);
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-accent);
+}
+.prose figure {
+  margin-top: 2.2em;
+  margin-bottom: 2.2em;
+}
+.prose figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+  margin-top: 0.8em;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-paper-sunken);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-hairline);
+}
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  background: var(--color-neutral-950);
+  color: #eceadf;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.prose hr {
+  border: none;
+  height: 1px;
+  background: var(--color-hairline);
+  margin: 3em 0;
+}
+
+/* Subtle grain-free noise-free texture helper for cover placeholders */
+.cover-frame {
+  overflow: clip;
+  background: var(--color-paper-sunken);
+}
