@@ -12,7 +12,7 @@ export const site = {
   /** Canonical production URL — update on deploy. */
   url: "https://deniscercasin.com",
   email: "deniscercasin@gmail.com",
-  location: "Berlin, Germany",
+  location: "Europe-based · Currently in Singapore",
   availability: "Open to a 6-month internship from January 2027",
 } as const;
 
