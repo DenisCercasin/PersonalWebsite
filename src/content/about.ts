@@ -2,79 +2,84 @@
 
 export const intro = {
   mission:
-    "I build at the seam between software and the reasons people need it — where an engineering decision becomes a product decision becomes a business one.",
+    "I build at the seam between software and the reasons people need it — where an engineering decision becomes a process decision becomes a business one.",
   summary:
-    "I'm a Business Informatics student working across software engineering, artificial intelligence, and product design. I care about tools that are honest about what they know, interfaces that respect the people using them, and the unglamorous data models underneath both.",
+    "I'm a Business Information Systems student with experience at SAP and Mercedes-Benz across process mining, automation, and digital transformation. I care about processes that are honest about where they leak time, and the unglamorous data models underneath the tools that fix them.",
 };
 
+/** Short, declarative lines rendered large as a lead-in above the prose bio. */
+export const credo: string[] = [
+  "Value is the only currency.",
+  "Over the fence.",
+  "Build what matters.",
+  "Personality matters.",
+];
+
 export const biography: string[] = [
-  "I'm Denis — a Business Informatics student in Vienna, drawn to the space where systems meet the people and decisions they serve. The degree pairs computer science with information systems and management, and I've come to read it less as two subjects than as one skill: moving cleanly between how something is built and why it's worth building.",
-  "That interest shows up in the work I gravitate to. I like problems that sit at seams — an AI model and the humans who have to trust it, a curriculum and the students who plan around it, a raw dataset and the business decision it's meant to inform. The interesting part is rarely the isolated piece of technology; it's the translation.",
-  "In practice, I move between roles. I design and build software, I train and evaluate small machine-learning systems, I think about products and the market around them, and I care a great deal about how the result looks and feels. I'd rather be genuinely versatile than narrowly specialised too early.",
+  "Hi, I'm Denis Cercasin, a Business Information Systems student at HWR Berlin. I work somewhere between technology and business, with a focus on understanding problems properly before trying to solve them.",
+  "I grew up in Moldova and have studied in Germany, Switzerland, Australia, and Singapore. New places, new systems, new people. I like getting into unfamiliar environments and figuring them out quickly.",
+  "My work has taken me from process automation at Mercedes Benz to process mining and automation at SAP, alongside university projects in software, data, cybersecurity, and machine learning. Different tools, same principle: build something useful.",
+  "I plan to achieve a lot. Even better if we achieve some of it together.",
 ];
 
 export const values = [
   {
-    title: "Honesty over polish",
-    detail:
-      "A tool that's clear about what it doesn't know earns more trust than one that hides its uncertainty behind a confident interface.",
+    title: "Lock in and stay humble",
+    detail: "Do the work, keep learning, let the results speak.",
   },
   {
-    title: "Craft in the unglamorous parts",
-    detail:
-      "Most of a product's quality lives in the data model, the edge cases, and the error states — the parts no screenshot shows.",
+    title: "Fail fast",
+    detail: "Try it, break it, learn from it, improve it.",
   },
   {
-    title: "Restraint as a discipline",
-    detail:
-      "Knowing what to leave out is the harder half of design. I aim for work that feels considered, not crowded.",
+    title: "Hard work beats all work",
+    detail: "Consistency gets further than occasional brilliance.",
   },
   {
-    title: "Translation as a skill",
-    detail:
-      "The most useful thing I do is move a decision cleanly between the people who think in systems and the people who think in outcomes.",
+    title: "Keep it simple",
+    detail: "If it needs too much explaining, it is probably too complicated.",
   },
 ];
 
 export const areas = [
   {
+    label: "Process & Automation",
+    detail: "Process mining, BPMN modelling, and workflow automation that removes manual toil.",
+  },
+  {
     label: "Software Engineering",
-    detail: "Full-stack TypeScript, clean data models, and interfaces that hold up.",
+    detail: "Python, JavaScript, SQL, and API integration — the glue that makes processes run.",
   },
   {
-    label: "Artificial Intelligence",
-    detail: "Applied ML and LLM systems, with a bias toward evaluation and trust.",
+    label: "Data & Analytics",
+    detail: "Turning operational data into visibility with Power BI, pandas, and clean models.",
   },
   {
-    label: "Product",
-    detail: "Discovery, scoping, and shipping — turning ambiguity into something usable.",
-  },
-  {
-    label: "Design",
-    detail: "Editorial interfaces, design systems, and the craft of typography on screen.",
+    label: "Digital Transformation",
+    detail: "Translating between process owners, compliance, and IT to make change stick.",
   },
   {
     label: "Business",
-    detail: "Reading data and markets, and making technical arguments a business will trust.",
+    detail: "Reading data and processes, and making a technical case a business will trust.",
   },
 ];
 
 export const toolkit = [
   {
     label: "Building",
-    items: ["TypeScript", "React / Next.js", "Node.js", "Python", "PostgreSQL"],
+    items: ["Python", "JavaScript", "SQL", "API integration", "Git"],
   },
   {
-    label: "AI & Data",
-    items: ["scikit-learn", "PyTorch", "RAG systems", "pandas", "Model evaluation"],
+    label: "Process & Automation",
+    items: ["SAP Signavio", "BPMN", "Process mining", "Power Automate"],
   },
   {
-    label: "Design & Craft",
-    items: ["Figma", "Design systems", "Prototyping", "Accessibility"],
+    label: "Data & Analytics",
+    items: ["Azure SQL", "Power BI", "pandas", "Data visualisation"],
   },
   {
     label: "Domains",
-    items: ["Fintech", "Developer tools", "Education", "Productivity"],
+    items: ["Enterprise software", "Digital transformation", "Automation", "Governance"],
   },
 ];
 
@@ -85,45 +90,50 @@ export const toolkit = [
  */
 export const beyond = [
   {
-    kind: "On foot",
-    title: "Half-marathon finisher",
-    stat: "1:47",
-    statLabel: "personal best",
+    kind: "Triathlon",
+    title: "National\nvice-champion",
+    stat: "2021",
+    statLabel: "",
     detail:
-      "Distance running started as a way to switch off during exam weeks and stuck. The Danube path does most of the convincing.",
+      "Olympic distance.\nRaced as part of the national team.",
   },
   {
-    kind: "Over the board",
-    title: "Club chess",
-    stat: "1750",
-    statLabel: "rating, still climbing",
+    kind: "Swimmer",
+    title: "Bosphorus cross-continental swim",
+    stat: "6.5km",
     detail:
-      "A standing Tuesday game at a local club. It's the same discipline as good engineering — plan a few moves ahead, then adapt when the board disagrees.",
+      "Asia to Europe, 2022. The longest 49 minutes of my life.",
   },
   {
-    kind: "On film",
-    title: "35mm photography",
-    stat: "36",
-    statLabel: "frames, no undo",
+    kind: "Latin dance",
+    title: "Competitive Latin",
+    stat: "3rd",
+    statLabel: "",
     detail:
-      "A fully manual camera, one roll at a time. There's no delete button, so every frame has to be worth the shutter.",
+      "A podium at the BTDS Berlin Open and qualification for the ETDS London.",
   },
   {
-    kind: "On two wheels",
-    title: "Cycling around Vienna",
+    kind: "On the map",
+    title: "Countries visited",
+    stat: "35",
+    statLabel: "",
     detail:
-      "My default way to see the city and clear my head. Most of the ideas I like best arrived somewhere between two districts.",
+      "And counting.\nA few new Asian ones are about to join the list.",
   },
   {
-    kind: "In print",
-    title: "Long-form reading",
+    kind: "On the ground",
+    title: "World Triathlon events",
+    stat: "11",
+    statLabel: "",
     detail:
-      "Essays, history, and the occasional dense technical book. I'd rather understand one thing deeply than skim ten.",
+      "International Technical Official.\nEnough time trackside that some of the elite athletes now feel like friends.",
   },
   {
-    kind: "In detail",
-    title: "Typography & type history",
+    kind: "Basketball",
+    title: "Cantonal Basketball Team",
+    stat: "U16",
+    statLabel: "Solothurn, Switzerland",
     detail:
-      "A quiet obsession with how letters are drawn and set. It's where my eye for interface craft was first trained.",
+      "Played for the canton's U16 basketball team during my exchange year in Solothurn.",
   },
 ];

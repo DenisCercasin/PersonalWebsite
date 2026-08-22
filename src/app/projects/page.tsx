@@ -16,8 +16,8 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         eyebrow="Projects"
-        title="Projects across software, AI, product, and design."
-        intro="A selection of things I've designed, built, or analysed — from AI-shaped products to university software and business cases. Filter by discipline, or read a full case study."
+        title="Things I’ve built, designed, and worked on."
+        intro="Software, product, data, university projects, and a few things that don’t fit neatly into one box."
         scrollTo="work"
         scrollLabel="Browse projects"
       />

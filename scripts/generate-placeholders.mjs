@@ -187,21 +187,12 @@ function favicon() {
 
 // ---- manifest --------------------------------------------------------------
 const projectSlugs = [
-  "ledger-ai",
-  "atlas-course-planner",
-  "signal-support-ai",
-  "facet-design-system",
-  "marketpulse",
-  "kern-reader",
-  "grid-playground",
+  "aog-moldova",
+  "rent-tracker",
+  "receipt-tracker",
+  "personal-portfolio",
 ];
-const projectGalleries = [
-  "ledger-ai-1",
-  "ledger-ai-2",
-  "atlas-course-planner-1",
-  "signal-support-ai-1",
-  "facet-design-system-1",
-];
+const projectGalleries = [];
 const articleImages = [
   "designing-for-when-the-model-is-wrong-cover",
   "designing-for-when-the-model-is-wrong-1",
@@ -222,7 +213,7 @@ async function run() {
   for (const slug of articleImages) {
     files.push([`images/articles/${slug}.svg`, cover(slug, 1600, 900, "ESSAY")]);
   }
-  files.push(["images/portrait.svg", portrait(1000, 1250)]);
+  files.push(["images/portrait.img", portrait(1000, 1250)]);
   files.push(["images/og-default.svg", og(1200, 630)]);
   files.push(["favicon.svg", favicon()]);
 

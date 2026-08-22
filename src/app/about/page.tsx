@@ -5,14 +5,14 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { CoverImage } from "@/components/media/cover-image";
 import { BeyondSlider } from "@/components/about/beyond-slider";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { biography, toolkit, values } from "@/content/about";
+import { biography, credo, toolkit, values } from "@/content/about";
 import { languages } from "@/content/experience";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Denis Cercasin — a Business Informatics student in Vienna working across software engineering, artificial intelligence, product, and design. Who I am, what I value, the languages I speak, and my toolkit.",
+    "Denis Cercasin — a Business Information Systems student at HWR Berlin with experience at SAP and Mercedes-Benz across process mining, automation, and digital transformation. Who I am, what I value, the languages I speak, and my toolkit.",
   alternates: { canonical: "/about" },
 };
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
         className="snap-section border-b border-hairline"
         eyebrow="About"
         title="A generalist working the seam between systems and the reasons for them."
-        intro={site.tagline}
+        intro="Ambitious, curious, global, competitive, with a habit of figuring things out."
         scrollTo="who-i-am"
         scrollLabel="Read on"
       />
@@ -41,7 +41,7 @@ export default function AboutPage() {
               <Reveal>
                 <div className="max-w-[260px] sm:max-w-[300px]">
                   <CoverImage
-                    src="/images/portrait.svg"
+                    src="/images/portrait.jpg"
                     alt="Portrait of Denis Cercasin."
                     ratio="4/5"
                     sizes="(min-width: 1024px) 25vw, 60vw"
@@ -52,8 +52,13 @@ export default function AboutPage() {
 
             <div className="lg:col-span-8">
               <div className="max-w-2xl space-y-4 text-body leading-relaxed text-ink-soft">
+                {credo.map((line, i) => (
+                  <Reveal as="p" key={line} delay={i * 0.04} className="font-semibold text-ink">
+                    {line}
+                  </Reveal>
+                ))}
                 {biography.map((para, i) => (
-                  <Reveal as="p" key={i} delay={i * 0.04} className="text-pretty">
+                  <Reveal as="p" key={i} delay={(credo.length + i) * 0.04} className="text-pretty">
                     {para}
                   </Reveal>
                 ))}
@@ -69,7 +74,7 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="02 — Beyond the work"
             title="The parts that don't fit on a CV."
-            intro="Hobbies, habits, and a couple of things I'm quietly proud of. Drag, swipe, or use the arrows."
+            intro="Hobbies, habits, and some things I'm quietly proud of."
           />
           <BeyondSlider />
         </Container>
@@ -104,11 +109,14 @@ export default function AboutPage() {
             eyebrow="04 — Languages"
             title="The languages I work in."
           />
-          <Stagger className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-hairline bg-hairline sm:grid-cols-4">
+          <Stagger className="mt-12 grid grid-cols-1 gap-x-16 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
             {languages.map((l) => (
-              <StaggerItem key={l.name} className="bg-paper p-6">
+              <StaggerItem
+                key={l.name}
+                className="flex items-baseline justify-between gap-4 border-t border-hairline py-5"
+              >
                 <p className="font-display text-title text-ink">{l.name}</p>
-                <p className="mt-1 text-small text-ink-soft">{l.level}</p>
+                <p className="text-small text-ink-soft">{l.level}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -121,7 +129,7 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="05 — Tools, technologies & domains"
             title="A working toolkit, not a badge collection."
-            intro="I reach for whatever makes the idea legible fastest."
+            intro=" "
           />
           <Stagger className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {toolkit.map((group) => (

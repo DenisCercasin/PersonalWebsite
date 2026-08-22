@@ -31,11 +31,12 @@ const doors = [
     href: "/experience",
     line: "Roles, studies, certifications, and skills that shaped how I approach problems.",
   },
-  {
-    label: "Blog",
-    href: "/writing",
-    line: "Occasional notes from things I’m building, learning, or curious about.",
-  },
+  // Blog archived for now — restore this door when articles go live again.
+  // {
+  //   label: "Blog",
+  //   href: "/writing",
+  //   line: "Occasional notes from things I’m building, learning, or curious about.",
+  // },
 ];
 
 /** A simple, static availability strip — a plain hairline banner, no motion. */
@@ -86,7 +87,7 @@ export default function HomePage() {
               <Reveal delay={0.1}>
                 <div className="relative">
                   <CoverImage
-                    src="/images/portrait.svg"
+                    src="/images/portrait.jpg"
                     alt="Portrait of Denis Cercasin."
                     ratio="4/5"
                     priority

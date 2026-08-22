@@ -185,7 +185,7 @@ export function BeyondSlider() {
 
             {"stat" in item && item.stat ? (
               <div className="mt-8 flex items-baseline gap-3">
-                <span className="font-display text-display-2 leading-none text-ink">
+                <span className="font-display text-display-2 leading-none text-accent">
                   {item.stat}
                 </span>
                 <span className="text-small text-ink-muted">{item.statLabel}</span>
@@ -195,8 +195,10 @@ export function BeyondSlider() {
             )}
 
             <div className="mt-5">
-              <h3 className="text-title text-ink">{item.title}</h3>
-              <p className="mt-2 text-body text-ink-soft text-pretty">{item.detail}</p>
+              <h3 className="whitespace-pre-line text-title text-ink">{item.title}</h3>
+              <p className="mt-2 whitespace-pre-line text-body text-ink-soft text-pretty">
+                {item.detail}
+              </p>
             </div>
           </li>
         ))}

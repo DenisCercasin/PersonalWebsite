@@ -31,9 +31,8 @@ export default function ContactPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-body-lg text-ink-soft text-pretty">
-              I&rsquo;m {site.availability.toLowerCase()}. Whether it&rsquo;s a role,
-              a project, or just a good question — I read everything and reply
-              properly.
+              I&rsquo;m open to a 6-month internship from January 2027. <br />
+              I&rsquo;m particularly interested in roles at the intersection of technology, product, and business.
             </p>
           </Reveal>
 

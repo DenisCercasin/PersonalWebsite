@@ -1,6 +1,12 @@
 import type { Article } from "./types";
 
-export const articles: Article[] = [
+/**
+ * ARCHIVED — the blog is intentionally hidden for now.
+ * All entries are preserved below in `archivedArticles` and can be brought
+ * back live by re-pointing `articles` at this array (see the export below).
+ * The "Blog" nav link is commented out in `content/site.ts`.
+ */
+const archivedArticles: Article[] = [
   {
     slug: "designing-for-when-the-model-is-wrong",
     title: "Designing for when the model is wrong",
@@ -164,7 +170,7 @@ export const articles: Article[] = [
         text: "That is the work I find most interesting, and it is why the projects I care about tend to sit at seams — an AI model and the humans who have to trust it, a curriculum and the students who have to plan around it, a dataset and the decision it is supposed to inform.",
       },
     ],
-    references: [{ label: "Related project — Marketpulse", href: "/projects/marketpulse" }],
+    references: [{ label: "Related project — Rent Tracker", href: "/projects/rent-tracker" }],
   },
 
   {
@@ -239,7 +245,14 @@ export const articles: Article[] = [
   },
 ];
 
-export const featuredArticle = articles.find((a) => a.featured) ?? articles[0];
+/**
+ * Live list. Empty while the blog is archived — swap in `archivedArticles`
+ * to publish everything again.
+ */
+export const articles: Article[] = [];
+
+export const featuredArticle: Article | undefined =
+  articles.find((a) => a.featured) ?? articles[0];
 
 export const articleCategories = Array.from(
   new Set(articles.map((a) => a.category)),

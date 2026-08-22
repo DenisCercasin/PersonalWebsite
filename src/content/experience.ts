@@ -8,82 +8,109 @@ import type {
 
 export const education: TimelineItem[] = [
   {
-    id: "edu-bsc",
-    role: "BSc Business Informatics",
-    organization: "TU Wien",
-    location: "Vienna, Austria",
-    start: "2022",
+    id: "edu-hwr",
+    role: "BSc Business Information Systems",
+    organization: "HWR Berlin",
+    location: "Berlin, Germany",
+    start: "2023",
     end: "Present",
     summary:
-      "A joint programme across computer science, information systems, and management — the deliberate seam between how software is built and why a business builds it.",
+      "Where computer science meets business, from how enterprise software is built to why it is worth building.",
     highlights: [
-      "Focus areas: software engineering, data science, and information management.",
-      "Selected coursework: algorithms, databases, machine learning, business process management, and micro-economics.",
-      "Consistently top-quartile; several projects carried forward by later cohorts.",
+      "**94%** grade average; HWR Talent recognition, placing in the top **4%** of the cohort.",
+      "**2nd** place, Manchester Innovation Challenge 2026; **3rd** place, University of Liverpool Innovation Challenge 2025.",
     ],
     kind: "education",
   },
   {
-    id: "edu-exchange",
-    role: "Exchange semester — Information Systems",
-    organization: "Copenhagen Business School",
-    location: "Copenhagen, Denmark",
-    start: "2024",
-    end: "2024",
+    id: "edu-ntu",
+    role: "Exchange semester — Algorithms & Mathematics",
+    organization: "Nanyang Technological University (NTU)",
+    location: "Singapore",
+    start: "Aug 2026",
+    end: "Dec 2026",
     summary:
-      "A semester abroad concentrating on digital product management and the economics of platforms.",
+      "A semester at NTU (QS World University Ranking **#12**) concentrating on the mathematical foundations underneath modern machine learning.",
     highlights: [
-      "Studied platform strategy, digital transformation, and product analytics.",
-      "Team case competition — reached the departmental final.",
+      "Academic focus: probability, advanced mathematics, and machine-learning algorithms.",
     ],
+    kind: "education",
+  },
+  {
+    id: "edu-rmit",
+    role: "Exchange semester — Cybersecurity & Blockchain",
+    organization: "RMIT University",
+    location: "Melbourne, Australia",
+    start: "Jul 2025",
+    end: "Jan 2026",
+    summary:
+      "A hands on semesterk, from exploiting real vulnerabilities to building decentralized applications with smart contracts and on chain logic.",
+    highlights: [
+      "**4.0 / 4.0** GPA.",
+      "Awarded the PROMOS Scholarship.",
+      "Academic focus: practical cybersecurity, blockchain applications, and smart contracts.",
+    ],
+    kind: "education",
+  },
+  {
+    id: "edu-tu-berlin",
+    role: "BSc Computer Science (prior studies)",
+    organization: "Technical University Berlin",
+    location: "Berlin, Germany",
+    start: "2022",
+    end: "2023",
+    summary:
+      "A year of foundational computer science covering statistics, data structures, computer organization, and core programming.",
     kind: "education",
   },
 ];
 
 export const experience: TimelineItem[] = [
   {
-    id: "exp-ai-intern",
-    role: "AI Engineering Intern",
-    organization: "Northbound (fictional placement)",
-    location: "Vienna, Austria",
-    start: "2025",
-    end: "2025",
+    id: "exp-sap",
+    role: "Working Student — Signavio Process Mining Associate",
+    organization: "SAP",
+    location: "Berlin, Germany",
+    start: "Dec 2024",
+    end: "Present",
     summary:
-      "Built Signal, a retrieval-augmented internal support assistant grounded in company documentation, with a strong bias toward faithful answers over confident guesses.",
+      "Process mining, automation, governance, and operational improvement across complex enterprise processes.",
     highlights: [
-      "Designed the retrieval and evaluation pipeline from a 120-question benchmark.",
-      "Shipped a provider-agnostic model layer and an evaluation harness the team still runs.",
-      "Presented outcomes to engineering and support leadership.",
-    ],
-    kind: "internship",
-  },
-  {
-    id: "exp-working-student",
-    role: "Working Student — Product & Data",
-    organization: "Meridian Labs (fictional placement)",
-    location: "Remote",
-    start: "2024",
-    end: "2025",
-    summary:
-      "Supported a small product team across analytics and lightweight frontend work — the practical middle ground between the business questions and the systems that answer them.",
-    highlights: [
-      "Turned ambiguous product questions into measurable analytics.",
-      "Prototyped interface changes and shipped several to production.",
+      "Cut manual handling by **~90%** across **1,000+** license and access cases by replacing inbox- and email-based processing with an automated governance workflow.",
+      "Won an internal BPM Hackathon in a **4-person** team among **170+** participants, with a data-driven P2P solution focused on avoiding early payments.",
+      "Deployed a mass-update workflow in SAP Collaboration Hub for enterprise-wide model-attribute updates.",
+      "Analysed end-to-end O2I and P2P workflows with process owners, automation, compliance, and IT stakeholders to surface mining and automation opportunities.",
     ],
     kind: "experience",
   },
   {
-    id: "exp-tutor",
-    role: "Teaching Assistant — Introduction to Programming",
-    organization: "TU Wien",
-    location: "Vienna, Austria",
-    start: "2023",
-    end: "2024",
+    id: "exp-mercedes",
+    role: "Working Student — Digital Transformation & Litigation Operations",
+    organization: "Mercedes-Benz Group AG",
+    location: "Berlin, Germany",
+    start: "Jan 2024",
+    end: "Dec 2024",
     summary:
-      "Ran lab sessions and graded coursework for first-year students — where I learned that explaining a system clearly is its own engineering skill.",
+      "Automated and modelled business processes across litigation operations, turning manual, error-prone routines into reliable workflows.",
     highlights: [
-      "Supported ~30 students per cohort through weekly labs.",
-      "Wrote supplementary notes that were adopted for the following year.",
+      "Eliminated manual email sorting for two employees — saving **~2 hours** per day and reducing **~150** monthly errors to **zero** — with a categorization workflow built on SAP Signavio, the corporate data lake, and Power Automate.",
+      "Reduced manual workload by up to **85%** in selected workflows through automation.",
+      "Improved data and process visibility by analysing operational data with Python and JavaScript, integrating APIs, and modelling workflows.",
+    ],
+    kind: "experience",
+  },
+  {
+    id: "exp-world-triathlon",
+    role: "International Technical Official — Volunteer",
+    organization: "World Triathlon",
+    location: "International",
+    start: "Aug 2022",
+    end: "Present",
+    summary:
+      "Operational leadership at major international sporting events run against a hard deadline in front of a crowd of stakeholders.",
+    highlights: [
+      "Supported **11** international events across **10** countries as a judge, including the World Triathlon Championship Series, World Championships, T100 World Tour, and World Cup events.",
+      "Led teams of **3–8** international Technical Officials during preparation and event days, reporting to the head of operations of World Triathlon.",
     ],
     kind: "experience",
   },
@@ -93,42 +120,41 @@ export const skillGroups: SkillGroup[] = [
   {
     label: "Engineering",
     items: [
-      "TypeScript",
-      "React & Next.js",
-      "Node.js",
       "Python",
-      "SQL / PostgreSQL",
-      "REST & API design",
+      "JavaScript",
+      "SQL",
+      "API integration",
       "Git",
+      "Docker",
+      "Kubernetes",
     ],
   },
   {
-    label: "AI & Data",
+    label: "Process & Automation",
     items: [
-      "scikit-learn",
-      "PyTorch (working)",
-      "Retrieval-augmented generation",
-      "LLM application design",
-      "pandas & data wrangling",
-      "Model evaluation",
+      "SAP Signavio",
+      "BPMN",
+      "Process mining",
+      "Process modelling",
+      "Workflow automation",
+      "Power Automate",
     ],
   },
   {
-    label: "Product & Design",
+    label: "Data & Analytics",
     items: [
-      "Product discovery",
-      "Figma",
-      "Design systems",
-      "Prototyping",
-      "Interaction design",
-      "Accessibility",
+      "Azure SQL Database",
+      "Power BI",
+      "pandas & data analysis",
+      "Data visualisation",
     ],
   },
   {
-    label: "Business",
+    label: "Methods & Collaboration",
     items: [
-      "Market & data analysis",
-      "Business process modelling",
+      "Scrum",
+      "Jira",
+      "Confluence",
       "Requirements engineering",
       "Stakeholder communication",
     ],
@@ -136,34 +162,41 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const certifications: Certification[] = [
-  { name: "Machine Learning Specialization", issuer: "DeepLearning.AI", year: "2024" },
-  { name: "Google Data Analytics", issuer: "Google", year: "2023" },
-  { name: "Scrum Fundamentals", issuer: "Scrum.org", year: "2023" },
+  { name: "SAP GenAI Developer", issuer: "SAP", year: "2026" },
+  { name: "Docker Foundations Professional Certificate", issuer: "Docker", year: "2026" },
 ];
 
 export const achievements: Achievement[] = [
   {
-    title: "Top-graded semester project",
-    detail: "Atlas course planner — adopted informally by ~40 students.",
-    year: "2024",
+    title: "Manchester Innovation Challenge: 2nd place",
+    detail:
+      "Prototype for Manchester City Football Club, streamlining operations and fan attraction with ML models.",
+    year: "2026",
   },
   {
-    title: "Case competition finalist",
-    detail: "Departmental final, Copenhagen Business School exchange.",
-    year: "2024",
+    title: "BPM Hackathon winner (SAP)",
+    detail:
+      "Data-driven P2P solution focused on avoiding early payments; 4-person team among 170+ participants.",
+    year: "2025",
   },
   {
-    title: "Merit scholarship",
-    detail: "Awarded for academic performance in the Business Informatics programme.",
-    year: "2023",
+    title: "HWR Talent: top 4% of cohort",
+    detail: "Recognition for a 94% grade average in the Business Information Systems programme.",
+    year: "2025",
+  },
+  {
+    title: "University of Liverpool Innovation Challenge: 3rd place",
+    detail: "A working PoC of a healthcare AI talking consultant.",
+    year: "2025",
   },
 ];
 
 export const languages: Language[] = [
-  { name: "English", level: "Fluent (C2)" },
+  { name: "English", level: "Fluent (C1)" },
   { name: "German", level: "Fluent (C1)" },
-  { name: "Romanian", level: "Native" },
-  { name: "Russian", level: "Conversational (B1)" },
+  { name: "Spanish", level: "Intermediate (B1)" },
+  { name: "Romanian", level: "Fluent (C1)" },
+  { name: "Russian", level: "Native (C2)" },
 ];
 
 export const cvFile = "/denis-cercasin-cv.pdf";

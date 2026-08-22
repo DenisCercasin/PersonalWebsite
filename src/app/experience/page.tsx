@@ -28,8 +28,8 @@ export default function ExperiencePage() {
       <PageHeader
         className="snap-section border-b border-hairline"
         eyebrow="Experience & CV"
-        title="The background, kept scannable."
-        intro="Education, work, and the skills behind the projects — arranged to be read in a minute, not decoded from a dense résumé."
+        title="Work, studies, certifications, and skills."
+        intro="Scroll through the details, or jump straight to my CV."
         scrollTo="experience"
         scrollLabel="Read on"
       >

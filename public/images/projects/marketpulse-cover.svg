@@ -1,8 +1,0 @@
-<svg viewBox="0 0 1600 1000" width="1600" height="1000" xmlns="http://www.w3.org/2000/svg" role="img">
-  <rect width="1600" height="1000" fill="#f6f5f1"/>
-  <rect x="0.5" y="0.5" width="1599" height="999" fill="none" stroke="#e4e1d8"/>
-  <g opacity="0.95"><circle cx="1419.02" cy="108.87" r="160" fill="none" stroke="#d3cfc3" stroke-width="1"/><circle cx="1419.02" cy="108.87" r="290" fill="none" stroke="#d3cfc3" stroke-width="1"/><circle cx="1419.02" cy="108.87" r="420" fill="none" stroke="#d3cfc3" stroke-width="1"/><circle cx="1419.02" cy="108.87" r="550" fill="none" stroke="#a6482b" stroke-width="2"/><circle cx="1419.02" cy="108.87" r="680" fill="none" stroke="#d3cfc3" stroke-width="1"/></g>
-  <text x="96" y="900" font-family="Georgia, 'Times New Roman', serif" font-size="340" fill="#16150f" opacity="0.05">M</text>
-  <text x="96" y="130" font-family="ui-monospace, monospace" font-size="32" letter-spacing="3" fill="#8a867a">MARKETPULSE</text>
-  <text x="1504" y="130" text-anchor="end" font-family="ui-monospace, monospace" font-size="30" letter-spacing="2" fill="#b4af9f">PROJECT</text>
-</svg>

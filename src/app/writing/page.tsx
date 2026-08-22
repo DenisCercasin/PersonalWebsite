@@ -15,7 +15,22 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
-  const rest = articles.filter((a) => a.slug !== featuredArticle.slug);
+  // The blog is archived for now — entries live in `content/articles.ts`
+  // under `archivedArticles`. When there is nothing published, render a
+  // calm placeholder instead of the featured/archive layout.
+  const featured = featuredArticle;
+  if (!featured) {
+    return (
+      <PageHeader
+        eyebrow="Writing"
+        title="Nothing published yet."
+        intro="Occasional notes from things I am building, learning, or curious about.
+        A few pieces are in the works — check back soon."
+      />
+    );
+  }
+
+  const rest = articles.filter((a) => a.slug !== featured.slug);
 
   return (
     <>
@@ -24,7 +39,8 @@ export default function WritingPage() {
         className="snap-section border-b border-hairline"
         eyebrow="Writing"
         title="A working archive, not a news feed."
-        intro="Notes and essays I return to — on building AI products, keeping engineering legible, and the discipline of design. Written to think, not to publish on a schedule."
+        intro="Occasional notes from things I am building, learning, or curious about.
+        Written to think, not to publish on a schedule."
         scrollTo="featured"
         scrollLabel="Read on"
       />
@@ -41,7 +57,7 @@ export default function WritingPage() {
           />
           <div className="mt-10">
             <Reveal>
-              <ArticleCard article={featuredArticle} variant="feature" priority />
+              <ArticleCard article={featured} variant="feature" priority />
             </Reveal>
           </div>
         </Container>

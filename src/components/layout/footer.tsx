@@ -23,7 +23,7 @@ export function Footer() {
                 Have a problem worth solving?
               </h2>
               <p className="mt-4 max-w-md text-body-lg text-ink-soft">
-                I&rsquo;m {site.availability.toLowerCase()}. <br />If our interests overlap,
+                I&rsquo;m open to a 6-month internship from January 2027. <br />If our interests overlap,
                 I&rsquo;d be glad to hear from you.
               </p>
             </div>

@@ -2,394 +2,321 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
-    slug: "ledger-ai",
-    title: "Ledger",
-    category: "Artificial Intelligence",
-    summary:
-      "An AI-assisted personal finance tool that turns raw bank exports into a clean, categorised ledger you can actually reason about.",
-    overview:
-      "Ledger is a privacy-first personal finance tool that ingests messy bank CSV exports and produces a structured, categorised ledger. A small on-device classification pipeline handles the tedious sorting; a clean interface keeps the human in control of the edge cases.",
-    role: "Sole designer & engineer",
-    year: 2025,
-    status: "In progress",
-    stack: ["Next.js", "TypeScript", "Python", "scikit-learn", "DuckDB", "Tailwind"],
-    featured: true,
-    cover: {
-      src: "/images/projects/ledger-ai-cover.svg",
-      alt: "Ledger cover — an abstract editorial composition of aligned ledger rules in warm neutrals.",
-      ratio: "16/10",
-    },
-    links: [{ label: "GitHub", href: "https://github.com/deniscercasin" }],
-    problem:
-      "Personal finance apps either demand full bank access or bury you in manual data entry. I wanted something that respected privacy, worked from plain exports, and did the boring categorisation without pretending to be a financial advisor.",
-    context:
-      "Built over a semester alongside a data-mining course. The constraint that shaped everything: no raw transaction data should ever leave the machine, which ruled out most hosted-model approaches and forced a lean, local pipeline.",
-    process: [
-      {
-        heading: "From spreadsheet to model",
-        body: [
-          "I started by hand-labelling a few hundred of my own transactions to understand the real distribution of categories — groceries and transport dominate, but the long tail of one-off merchants is where a naive classifier falls apart.",
-          "Rather than reach for a large model, I trained a compact TF-IDF + linear classifier on merchant strings. It runs in milliseconds, is fully explainable, and — crucially — can be retrained on-device as the user corrects it.",
-        ],
-        list: [
-          "Merchant-string normalisation to collapse noisy variants",
-          "Confidence thresholds that route uncertain rows to human review",
-          "Per-user correction loop that quietly improves accuracy over time",
-        ],
-      },
-      {
-        heading: "Designing for trust, not automation",
-        body: [
-          "The interface never hides an automated decision. Every categorised row shows its confidence, and low-confidence rows surface first. The goal was a tool that feels like a capable assistant, not a black box making claims about your money.",
-        ],
-      },
-    ],
-    research: [
-      "Interviewed six students about how they currently track spending — most had abandoned an app within a month.",
-      "Benchmarked the linear classifier against a fine-tuned transformer; the accuracy gap (3.1%) did not justify the privacy and latency cost.",
-      "Studied Stripe and Copilot Money for how they present financial data without overwhelming.",
-    ],
-    decisions: [
-      {
-        title: "Local-first over cloud sync",
-        detail:
-          "All parsing and inference run in the browser or a local Python process. Sync is opt-in and encrypted. This closed off some convenience features but made the privacy promise real.",
-      },
-      {
-        title: "Explainable model over marginal accuracy",
-        detail:
-          "A linear model I could inspect beat a black box I could not — especially for a domain where a wrong guess erodes trust instantly.",
-      },
-      {
-        title: "Human-in-the-loop by default",
-        detail:
-          "Corrections are a first-class interaction, not an error state. The system is designed to be taught.",
-      },
-    ],
-    implementation: [
-      {
-        heading: "The pipeline",
-        body: [
-          "Exports are parsed with a tolerant CSV reader that handles the wildly different formats banks produce. Rows land in an in-browser DuckDB instance for fast local querying, which made the analytics views feel instant even over years of data.",
-          "The classifier ships as a small serialised model; inference happens client-side. A thin Python service exists only for the heavier retraining step.",
-        ],
-      },
-    ],
-    outcomes: [
-      "92% categorisation accuracy on my own two years of transactions after one correction pass.",
-      "Sub-100ms inference for a full year of data on a mid-range laptop.",
-      "Currently dogfooding monthly; a small closed beta is planned.",
-    ],
-    lessons: [
-      "The hardest part of an AI product is rarely the model — it is designing the moments where the model is wrong.",
-      "Explainability is a feature users feel even when they never open the explanation.",
-      "Local-first is a real design constraint, not just an engineering one; it changes what the product can promise.",
-    ],
-    gallery: [
-      {
-        src: "/images/projects/ledger-ai-1.svg",
-        alt: "Ledger interface — categorised transaction rows with inline confidence indicators.",
-        caption: "Low-confidence rows surface first, each with its confidence shown inline.",
-        ratio: "16/10",
-      },
-      {
-        src: "/images/projects/ledger-ai-2.svg",
-        alt: "Ledger analytics — a restrained monthly spending breakdown.",
-        caption: "Analytics stay deliberately quiet: a few numbers that matter, no dashboard noise.",
-        ratio: "16/10",
-      },
-    ],
-  },
-
-  {
-    slug: "atlas-course-planner",
-    title: "Atlas",
-    category: "Product",
-    summary:
-      "A course-planning tool that helps Business Informatics students map degree requirements to a realistic multi-semester plan.",
-    overview:
-      "Atlas turns a dense, PDF-bound degree catalogue into an interactive planner. Students drag courses across semesters and immediately see whether prerequisites, credit loads, and requirement groups still hold — replacing a spreadsheet ritual most people dread.",
-    role: "Product lead & frontend engineer (team of 3)",
-    year: 2024,
-    status: "Live",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind", "Figma"],
-    featured: true,
-    cover: {
-      src: "/images/projects/atlas-course-planner-cover.svg",
-      alt: "Atlas cover — an editorial grid suggesting a multi-semester planning board.",
-      ratio: "16/10",
-    },
-    links: [{ label: "Case study", href: "/projects/atlas-course-planner" }],
-    problem:
-      "Every semester, students rebuild the same fragile spreadsheet to check they can actually graduate on time. Prerequisites are buried in a PDF, and one wrong assumption cascades across two years of planning.",
-    context:
-      "A semester project for a software-engineering course, scoped as a real product rather than a demo. We had eight weeks, three people, and access to the actual degree catalogue as our data source.",
-    process: [
-      {
-        heading: "Modelling the curriculum",
-        body: [
-          "The unglamorous core was a clean data model: courses, credit values, requirement groups, and a prerequisite graph. Once that graph was correct, most of the product's value fell out of it almost for free.",
-          "I owned the frontend and the interaction model; a teammate owned the parser that lifted structured data out of the catalogue; the third handled the API and persistence.",
-        ],
-      },
-      {
-        heading: "Making constraints legible",
-        body: [
-          "The insight was to make rules visible while planning, not after. Drag a course into a semester where its prerequisite is unmet and it dims with a plain-language reason. Validation became a live, ambient thing instead of a submit-time verdict.",
-        ],
-      },
-    ],
-    research: [
-      "Collected 14 real student spreadsheets to understand the mental models people had already invented.",
-      "Ran two rounds of hallway testing; the drag interaction needed clearer 'why is this blocked' feedback after round one.",
-    ],
-    decisions: [
-      {
-        title: "Graph-driven validation",
-        detail:
-          "Prerequisites are a directed graph, so validation is a graph traversal, not a pile of if-statements. New rules became data, not code.",
-      },
-      {
-        title: "Optimistic, reversible edits",
-        detail:
-          "Every drag is instant and undoable. Planning is exploratory, so the UI had to make experimentation cheap.",
-      },
-    ],
-    implementation: [
-      {
-        heading: "Frontend & data",
-        body: [
-          "The board is a React drag-and-drop surface with a normalised client store; validation runs locally against the prerequisite graph so feedback is immediate. Plans persist to Postgres via Prisma, and shareable read-only links let advisors review a plan without an account.",
-        ],
-      },
-    ],
-    outcomes: [
-      "Adopted informally by ~40 students in its first semester.",
-      "Cut a typical planning session from an evening to under fifteen minutes in user tests.",
-      "Top-graded project; the parser approach was reused by a later cohort.",
-    ],
-    lessons: [
-      "A correct data model is worth more than any amount of interface polish layered on a wrong one.",
-      "Shipping to real classmates surfaced edge cases no rubric ever would have.",
-      "Working in a team of three taught me to make interfaces — between people's code — as clean as the ones on screen.",
-    ],
-    gallery: [
-      {
-        src: "/images/projects/atlas-course-planner-1.svg",
-        alt: "Atlas planning board with courses arranged across semester columns.",
-        caption: "The planning board: drag a course, see constraints resolve in real time.",
-        ratio: "16/10",
-      },
-    ],
-  },
-
-  {
-    slug: "signal-support-ai",
-    title: "Signal",
-    category: "Artificial Intelligence",
-    summary:
-      "A retrieval-augmented assistant that answers internal support questions from a company's own documentation, with citations.",
-    overview:
-      "Signal is a retrieval-augmented question-answering system built during an internship. It grounds every answer in the company's real documentation and refuses to answer when the evidence is thin — a deliberate stance against confident fabrication.",
-    role: "AI engineering intern",
-    year: 2025,
-    status: "Completed",
-    stack: ["Python", "FastAPI", "LangChain", "pgvector", "Claude API", "React"],
-    featured: true,
-    cover: {
-      src: "/images/projects/signal-support-ai-cover.svg",
-      alt: "Signal cover — abstract lines converging to suggest retrieval and grounding.",
-      ratio: "16/10",
-    },
-    problem:
-      "The support team answered the same questions repeatedly, and the answers lived scattered across a wiki, a handbook, and people's heads. A naive chatbot would hallucinate confidently — worse than no tool at all.",
-    context:
-      "A twelve-week internship project. I was given the documentation corpus, a quality bar ('never invent policy'), and freedom over the approach.",
-    process: [
-      {
-        heading: "Grounding first",
-        body: [
-          "The whole system is organised around citations. Documents are chunked, embedded, and stored in pgvector; answers are generated only from retrieved passages and always link back to their sources.",
-          "I spent most of my time on retrieval quality and on the refusal behaviour — teaching the system to say 'I don't have a confident answer' when retrieval scores were weak.",
-        ],
-        list: [
-          "Semantic chunking that respects document structure",
-          "Hybrid retrieval (dense + keyword) for acronym-heavy internal text",
-          "An evaluation set of 120 real questions with graded answers",
-        ],
-      },
-    ],
-    research: [
-      "Built a 120-question evaluation set from real support tickets and scored answers on faithfulness, not just plausibility.",
-      "Compared chunking strategies; structure-aware chunking beat fixed windows on faithfulness by a clear margin.",
-    ],
-    decisions: [
-      {
-        title: "Faithfulness over coverage",
-        detail:
-          "I tuned the system to abstain rather than guess. A tool that is trustworthy 90% of the time and honest about the rest beat one that always answered.",
-      },
-      {
-        title: "Citations as the primary UI",
-        detail:
-          "Every claim is a link. Reviewers could verify in one click, which is what earned the team's trust.",
-      },
-    ],
-    implementation: [
-      {
-        heading: "Serving",
-        body: [
-          "A FastAPI service handles retrieval and generation; the model layer is provider-agnostic behind a thin interface so the underlying LLM can be swapped. A small React panel surfaces answers with inline citations and a visible confidence state.",
-        ],
-      },
-    ],
-    outcomes: [
-      "Answered 78% of a held-out question set faithfully, abstaining cleanly on most of the rest.",
-      "Reduced repeat questions in the pilot channel noticeably over the internship.",
-      "Handed off with documentation and an evaluation harness the team still runs.",
-    ],
-    lessons: [
-      "In applied AI, the evaluation set is the product. Everything improved once I could measure faithfulness.",
-      "A well-designed refusal is a feature, and users respect it more than a confident wrong answer.",
-    ],
-    gallery: [
-      {
-        src: "/images/projects/signal-support-ai-1.svg",
-        alt: "Signal answer panel showing a grounded response with inline citations.",
-        caption: "Every claim links to its source; low-evidence questions get an honest abstention.",
-        ratio: "16/10",
-      },
-    ],
-  },
-
-  {
-    slug: "facet-design-system",
-    title: "Facet",
-    category: "Design",
-    summary:
-      "A small, opinionated design system and component library — the typographic and token foundation behind my recent work.",
-    overview:
-      "Facet is a compact design system built to give personal projects a consistent, editorial foundation. It codifies tokens, a type scale, and a set of accessible React components so that starting a new project is a matter of composition, not reinvention.",
-    role: "Designer & engineer",
-    year: 2024,
-    status: "Live",
-    stack: ["React", "TypeScript", "Tailwind", "Figma", "Storybook"],
-    featured: false,
-    cover: {
-      src: "/images/projects/facet-design-system-cover.svg",
-      alt: "Facet cover — a specimen-style arrangement of type and tokens.",
-      ratio: "16/10",
-    },
-    problem:
-      "Every new project restarted the same foundational decisions — colour, spacing, type — slightly differently, and the drift showed. I wanted one considered foundation I could trust.",
-    context:
-      "An ongoing personal system, refined across several projects rather than built in one sprint.",
-    decisions: [
-      {
-        title: "Tokens as the single source of truth",
-        detail:
-          "Colour, type, spacing, and motion live as tokens shared between Figma and code, so design and implementation cannot drift apart.",
-      },
-      {
-        title: "Accessibility built in, not bolted on",
-        detail:
-          "Focus states, contrast, and keyboard behaviour are part of each component's definition, not a later audit.",
-      },
-    ],
-    outcomes: [
-      "Three subsequent projects started from Facet instead of a blank file.",
-      "The token layer made a full visual retheme a one-file change.",
-    ],
-    lessons: [
-      "A design system is only as good as the constraints it makes comfortable to follow.",
-      "Documenting the 'why' behind a token matters more than the token's value.",
-    ],
-    gallery: [
-      {
-        src: "/images/projects/facet-design-system-1.svg",
-        alt: "Facet type specimen showing the editorial type scale.",
-        caption: "The type scale, shown as a specimen.",
-        ratio: "16/10",
-      },
-    ],
-  },
-
-  {
-    slug: "marketpulse",
-    title: "Marketpulse",
-    category: "Business",
-    summary:
-      "A market-analysis case study translating a messy dataset into a clear go/no-go recommendation for a fictional product launch.",
-    overview:
-      "Marketpulse is a business-analytics case study: a structured analysis that takes a noisy market dataset and turns it into a defensible product recommendation. It sits at the seam between data work and business judgement — the space Business Informatics is meant to occupy.",
-    role: "Analyst",
-    year: 2024,
-    status: "Completed",
-    stack: ["Python", "pandas", "SQL", "Tableau", "Excel"],
-    featured: false,
-    cover: {
-      src: "/images/projects/marketpulse-cover.svg",
-      alt: "Marketpulse cover — an editorial arrangement of quiet chart forms.",
-      ratio: "16/10",
-    },
-    problem:
-      "Given a raw market dataset, decide whether a fictional company should enter a segment — and make the reasoning legible enough to defend to non-technical stakeholders.",
-    context: "A graded business-analytics assignment reframed as a real decision memo.",
-    outcomes: [
-      "A clear go/no-go recommendation backed by segmentation and a simple sensitivity analysis.",
-      "Presented as a one-page memo plus an appendix — the format executives actually read.",
-    ],
-    lessons: [
-      "The analysis is only half the work; the other half is making a technical argument a business audience will trust.",
-      "A single well-chosen chart often beats a dashboard of twelve.",
-    ],
-  },
-
-  {
-    slug: "kern-reader",
-    title: "Kern",
+    slug: "room-of-horror",
+    title: "Room of Horror",
     category: "Software Engineering",
     summary:
-      "A distraction-free reading experiment focused on typography, rhythm, and the craft of long-form text on screen.",
+      "A VR “room of horrors” where nursing trainees hunt for care errors in a virtual hospital room, while an instructor configures and monitors each session live from the browser.",
     overview:
-      "Kern is a small reading app built to explore how far careful typography can carry a reading experience. No accounts, no feed — just well-set text, considered measure, and a few controls that respect the reader.",
-    role: "Designer & engineer",
-    year: 2023,
-    status: "Archived",
-    stack: ["React", "TypeScript", "CSS"],
-    featured: false,
-    experiment: true,
+      "Room of Horror turns a traditional nursing-safety exam into an immersive VR exercise: trainees search a deliberately mis-set-up hospital room for hazards, scored by a weighted, criticality-gated evaluation engine. It’s a five-part system — a Unity VR/desktop client, a TypeScript Express + PostgreSQL backend with real-time WebSockets, and a React instructor dashboard — built around the idea that “no patient is standard,” with six diverse patient profiles that change what counts as an error.",
+    role: "Lead developer (7-person student team)",
+    year: 2026,
+    status: "Completed",
+    stack: [
+      "Unity",
+      "C#",
+      "XR Interaction Toolkit",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Socket.IO",
+      "React",
+    ],
+    featured: true,
     cover: {
-      src: "/images/projects/kern-reader-cover.svg",
-      alt: "Kern cover — a single elegant column of set text.",
+      src: "/images/projects/room-of-horror-cover.jpg",
+      alt: "The virtual hospital room in Room of Horror, with a patient in bed, monitors, and a mobile care trolley.",
       ratio: "16/10",
     },
+    links: [
+      { label: "GitHub", href: "https://github.com/DenisCercasin/Room-of-Horror" },
+      { label: "Documentation", href: "https://deniscercasin.github.io/Room-of-Horror/" },
+    ],
+    problem:
+      "Nursing trainees traditionally learn to spot patient-safety hazards through written exams or risky real-world practice. There’s no safe, repeatable, measurable way to train the “spot the danger at a glance” skill — especially across patients of differing age, body, language, and background.",
+    context:
+      "A Software Engineering Project module at HWR Berlin, summer semester 2026, developed with Bundeswehrkrankenhaus Berlin as application partner and building on an earlier 1.0. I owned roughly three quarters of the commits across a team of seven.",
+    process: [
+      {
+        heading: "Diversity as first-class data",
+        body: [
+          "The defining decision was to treat patient diversity as data rather than cosmetics. Six patient profiles each carry their own master data, avatar, and patient-specific error scenarios, so the same physical room teaches different lessons depending on who’s in the bed.",
+          "An in-VR patient file — a multi-page clipboard — embeds documentation errors and decision dialogs, like calling an interpreter or resolving an allergy conflict, so the hazards aren’t only physical props.",
+        ],
+        list: [
+          "Six patient profiles, each with distinct error scenarios",
+          "32 catalogued errors scored by severity (1–5)",
+          "Accessibility: color-vision simulation modes and teleport locomotion",
+        ],
+      },
+      {
+        heading: "A live instructor loop",
+        body: [
+          "A game code links a browser session to a headset session. From a web console the instructor picks a patient, selects errors, and sets a mistake budget; a WebSocket layer streams found errors and mistakes back to them in real time. After the round, a dashboard summarises the score, breaks it down by category, and generates trainer feedback.",
+        ],
+      },
+    ],
+    decisions: [
+      {
+        title: "Weighted, criticality-gated scoring",
+        detail:
+          "Rather than a flat point tally, a dedicated evaluation pipeline scores each error by severity and applies a hard “critical” gate — missing a critical finding fails an otherwise-passing round. Scoring and feedback generation are separate stages.",
+      },
+      {
+        title: "One interaction layer, two input modes",
+        detail:
+          "The same game runs in VR and in a plain desktop mode (mouse + keyboard), with error-interaction logic decoupled from the input modality. That made the project testable and demoable without a headset.",
+      },
+    ],
+    implementation: [
+      {
+        heading: "Architecture",
+        body: [
+          "A monorepo separates the Unity client, the Node/Express/TypeScript API, the React dashboard, 3D model sources, and a Jekyll docs site. The backend is domain-partitioned (database, endpoints, evaluation, schemas, websocket, email) with config validated at startup via Zod and secrets kept in environment files.",
+          "Data flows: instructor (React) ↔ REST + Socket.IO ↔ Express/PostgreSQL ↔ Unity client, with a room configurator on the Unity side rebuilding the physical room per selected patient and errors.",
+        ],
+      },
+    ],
+    outcomes: [
+      "Delivered all eight goals of the signed target agreement (MUST 2/2, SHOULD 2/2, COULD 4/4).",
+      "Shipped 6 patient profiles and 32 severity/criticality-weighted errors, with live instructor monitoring and generated post-round feedback.",
+      "Handed off toward a real-world practice test with nursing trainees at the partner hospital.",
+    ],
     lessons: [
-      "Constraints — one column, one job — produced a more finished thing than ambition would have.",
+      "Designing one interaction layer to serve both VR and mouse-and-keyboard kept the project testable and demoable without a headset.",
+      "Modeling diversity as first-class data, rather than cosmetic avatars, is what let the same room teach different lessons.",
+    ],
+    gallery: [
+      {
+        src: "/images/projects/room-of-horror-instructor.jpg",
+        alt: "The instructor web console showing patient selection — six profiles including Lina, Alex, Julia, Fatima, Daniel and Carlos — with Carlos García's master data.",
+        caption:
+          "The instructor console: choose one of six patient profiles (or a random patient), each with its own master data and error scenarios.",
+        ratio: "4/5",
+      },
+      {
+        src: "/images/projects/room-of-horror-room.jpg",
+        alt: "A wide view of the virtual hospital room from the doorway — a bed by the window, wheelchair, rollator, monitors and care trolley.",
+        caption:
+          "The room the trainee searches — deliberately set up with hazards to find, playable in VR or in desktop mode.",
+        ratio: "16/10",
+      },
     ],
   },
 
   {
-    slug: "grid-playground",
-    title: "Grid",
-    category: "Design",
+    slug: "aog-moldova",
+    title: "AOG Moldova",
+    category: "Software Engineering",
     summary:
-      "A weekend playground for CSS grid and editorial layout systems — where a lot of the ideas in this site were first tried.",
+      "A production landing site for 24/7 emergency aviation-parts logistics in Moldova, with a trilingual interface and a serverless quote form that routes urgent requests straight to the ops team.",
     overview:
-      "Grid is a small sandbox for experimenting with editorial layout systems in CSS: asymmetric columns, baseline rhythm, and responsive behaviour that adapts structure rather than just shrinking it.",
-    role: "Designer & engineer",
-    year: 2023,
-    status: "Archived",
-    stack: ["HTML", "CSS"],
-    featured: false,
-    experiment: true,
+      "AOG Moldova is a single-page site for UniversCargo’s Aircraft-on-Ground logistics service at Chișinău airport, where getting a spare part moving is measured in minutes. It’s a static HTML page with a Netlify function behind the quote form, wiring every contact channel — phone, WhatsApp, Telegram, Viber, email — into the shortest path between a stranded operator and a response. The whole thing ships as one HTML file plus one serverless email handler, with an EN/RO/RU interface and no build step.",
+    role: "Sole designer & engineer",
+    year: 2026,
+    status: "Live",
+    stack: ["HTML", "JavaScript", "Tailwind CSS", "Netlify Functions", "Node.js", "Resend"],
+    featured: true,
     cover: {
-      src: "/images/projects/grid-playground-cover.svg",
-      alt: "Grid cover — an abstract modular grid.",
+      src: "/images/projects/aog-moldova-cover.png",
+      alt: "AOG Moldova cover — an editorial composition suggesting fast aviation logistics.",
       ratio: "16/10",
     },
-    lessons: ["Playgrounds are where a personal visual language quietly forms."],
+    links: [
+      { label: "Live site", href: "https://aog.md" },
+      { label: "GitHub", href: "https://github.com/DenisCercasin/AOG" },
+    ],
+    problem:
+      "When an aircraft is grounded, the operator needs to reach a logistics team immediately and submit shipment details with as little friction as possible. This site is that entry point — a fast-loading page that surfaces available services and collapses the request into one form or one tap-to-call.",
+    context:
+      "Production work for a real business (UniversCargo). Recent commit history shows real hardening: Netlify form wiring, Resend domain setup, a Telegram integration, email-copy iterations, and SEO/security work.",
+    decisions: [
+      {
+        title: "Zero build, single file",
+        detail:
+          "Tailwind is loaded from CDN and all styles and scripts are inlined, so the “app” is one deployable HTML file plus one function. For a page whose entire job is a fast contact path, no framework earned its weight.",
+      },
+      {
+        title: "Bilingual-by-role email flow",
+        detail:
+          "One serverless function fires two emails: a Russian-language inquiry to the ops team with the customer set as reply-to, and an English auto-confirmation to the customer — a deliberate audience split.",
+      },
+    ],
+    implementation: [
+      {
+        heading: "Static-first, one dynamic seam",
+        body: [
+          "The frontend is a single hand-written index.html with inline styles, inline Tailwind config, and vanilla JS handling i18n, scroll reveals, and form submission. The only dynamic piece is a Netlify Function that receives the form POST, parses JSON, and fires two Resend emails. Secrets come from environment variables; there’s no database and no state beyond the current language.",
+        ],
+      },
+    ],
+    outcomes: [
+      "Shipped and live in production at aog.md, with the quote form wired to a working Resend-backed email pipeline.",
+      "Trilingual (EN/RO/RU) reach for a Moldovan/CIS audience, implemented without an i18n framework.",
+      "SEO and social-share metadata in place for discoverability on AOG-related searches.",
+    ],
+    lessons: [
+      "For a page whose whole job is a fast contact path, a zero-build single-file approach plus one serverless function was enough — no framework earned its weight here.",
+    ],
   },
+
+  {
+    slug: "personal-portfolio",
+    title: "Personal Portfolio",
+    category: "Design",
+    summary:
+      "A typography-led personal portfolio on Next.js 15 and Tailwind v4, with content fully separated from presentation and every visual decision reduced to a single token file.",
+    overview:
+      "An editorial portfolio built to feel restrained and deliberate rather than showy. Content lives as typed data objects that drive routes, sitemap, and related links automatically, and the entire design system is one file of CSS tokens — so both the writing and the look change in one place, not scattered through markup. (This site.)",
+    role: "Sole designer & engineer",
+    year: 2026,
+    status: "In progress",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    featured: false,
+    cover: {
+      src: "/images/projects/personal-portfolio-cover.png",
+      alt: "Personal Portfolio cover — a specimen-style arrangement of editorial type.",
+      ratio: "16/10",
+    },
+    links: [{ label: "GitHub", href: "https://github.com/deniscercasin/personalwebsite" }],
+    problem:
+      "Most portfolio templates tangle content into markup and scatter styling across components, so every edit is archaeology. This one treats the site as a small product: typed content as the source of truth, a single-file design system, and reusable case-study and article templates.",
+    context:
+      "A personal project extending a Figma foundation, structurally complete and typed but still pre-deploy.",
+    decisions: [
+      {
+        title: "Content decoupled from presentation",
+        detail:
+          "Typed data objects (projects, articles, experience, site) drive routes, sitemap, and related links, so adding a project or article is a single data append rather than a markup edit.",
+      },
+      {
+        title: "One-file design system",
+        detail:
+          "Every visual token — colour, fluid type scale, spacing, radii, shadows, motion — is defined once in globals.css under Tailwind v4’s @theme, so a full retheme is a single-file change.",
+      },
+    ],
+    outcomes: [
+      "A complete, statically-rendered site (six sections plus per-slug case-study and article templates) where adding an entry is a single data append.",
+      "Accessibility and SEO handled at the source: reduced-motion support, ARIA-wired forms, Open Graph, sitemap/robots, and JSON-LD structured data.",
+    ],
+    lessons: [
+      "Deferring an unavailable input by isolating it behind one file turned an unknown into a single-line reconciliation rather than a blocker — the decision that kept the build moving.",
+    ],
+  },
+  
+  {
+    slug: "rent-tracker",
+    title: "Rent Tracker",
+    category: "Software Engineering",
+    summary:
+      "A full-stack Flask app that helps small landlords track apartments, tenants and monthly rent, and nudges them about unpaid months through automated Telegram and email reminders.",
+    overview:
+      "Rent Tracker is a rent-management web app built with a teammate for a full-stack module at HWR Berlin. It covers the everyday admin of a small landlord — apartments, tenants, agreements and per-month payments — and layers on a reminder system that computes which rents are still outstanding and pushes them out over Telegram or email on a schedule each user sets.",
+    role: "Co-developer (team of 2)",
+    year: 2025,
+    status: "Completed",
+    stack: [
+      "Python",
+      "Flask",
+      "Jinja2",
+      "SQLite",
+      "APScheduler",
+      "python-telegram-bot",
+      "SendGrid",
+    ],
+    featured: true,
+    cover: {
+      src: "/images/projects/rent-tracker-cover.png",
+      alt: "Rent Tracker cover — an editorial grid suggesting a rent-payment schedule.",
+      ratio: "16/10",
+    },
+    links: [
+      { label: "GitHub", href: "https://github.com/DenisCercasin/RentTracker" },
+      { label: "Documentation", href: "https://deniscercasin.github.io/RentTracker/" },
+    ],
+    problem:
+      "Small private landlords track rent in spreadsheets or memory and lose sight of which tenant has paid which month. Rent Tracker centralises that record and turns “did they pay?” into an automatic monthly reminder.",
+    context:
+      "A Full-Stack Web Development module at HWR Berlin, summer semester 2025 (the project ran April–July 2025). The two of us split the work fairly evenly across routes, the reminder service, and the integrations.",
+    process: [
+      {
+        heading: "Computing what’s outstanding",
+        body: [
+          "The core logic isolates reminder computation in a single service: the unpaid-rent window is computed over a rolling range of months and cross-referenced against a set of already-paid (apartment, month) pairs for fast lookups. A nightly job then fans out to each user’s chosen channels.",
+        ],
+        list: [
+          "CRUD for apartments, tenants, agreements and payments, scoped per user",
+          "Signed, time-limited tokens for email confirmation and password reset",
+          "Per-user reminder day and Telegram/email channel toggles",
+        ],
+      },
+    ],
+    decisions: [
+      {
+        title: "Channel-agnostic reminders",
+        detail:
+          "Delivery is driven by per-user flags (use_email / use_telegram) and a reminder-day field, so the same nightly job can fan out to either or both channels. A standalone Telegram bot polls a token-authenticated JSON API for users due today.",
+      },
+    ],
+    outcomes: [
+      "Delivered a working two-integration app (Telegram bot + SendGrid email) on a Flask/SQLite stack, with auth, email confirmation and token-based password reset.",
+      "Completed and submitted on deadline with substantial documentation — architecture, data model, design decisions, three rounds of Figma iterations, and a user evaluation.",
+    ],
+    lessons: [
+      "The persistence layer ended up split between SQLAlchemy for the user model and a hand-written raw-SQLite layer for everything else — convenient at the time, but an inconsistency I’d unify if I revisited it.",
+      "Coursework scope meant shipping without an automated test suite or CI, which I’d treat as non-optional next time.",
+    ],
+  },
+
+  {
+    slug: "receipt-tracker",
+    title: "Receipt Tracker",
+    category: "Software Engineering",
+    summary:
+      "An Android app that scans paper receipts with on-device OCR, extracts and categorises the amount, and stores expenses in Firebase for monthly chart-based analysis.",
+    overview:
+      "Receipt Tracker is a Kotlin Android app that turns a photographed receipt into a categorised expense using ML Kit’s offline OCR and a set of regex and keyword rules, then syncs it to Firebase Firestore per user. Statistics screens break monthly spending down by category with pie and bar charts. Built solo for a university module, with categorisation deliberately tuned to local retailers rather than a generic model.",
+    role: "Sole developer",
+    year: 2025,
+    status: "Completed",
+    stack: [
+      "Kotlin",
+      "Android SDK",
+      "ML Kit",
+      "Firebase Auth",
+      "Firestore",
+      "MPAndroidChart",
+    ],
+    featured: false,
+    cover: {
+      src: "/images/projects/receipt-tracker-cover.svg",
+      alt: "Receipt Tracker cover — an abstract arrangement suggesting a scanned receipt.",
+      ratio: "16/10",
+    },
+    links: [{ label: "GitHub", href: "https://github.com/DenisCercasin/Receipt_Tracker" }],
+    problem:
+      "Manually logging everyday cash and card spending is tedious and error-prone. The app removes the typing step by reading the total straight off the receipt and filing it under a sensible category.",
+    context:
+      "An “App Development in Android” module at HWR Berlin, summer semester 2025, submitted 16 August 2025 as a feature-complete v1.0 with a signed release APK.",
+    decisions: [
+      {
+        title: "On-device OCR, transparent parsing",
+        detail:
+          "All inference runs on-device via ML Kit. A currency-aware amount parser scans €/EUR lines first, normalises European number formatting, and only falls back to the largest number when no currency-tagged amount is found — with cloud persistence limited to Firestore.",
+      },
+      {
+        title: "Localised, rule-based categories",
+        detail:
+          "Category detection is a transparent keyword lookup table tuned to local retailer names, deliberately localised rather than ML-based.",
+      },
+    ],
+    outcomes: [
+      "Delivered a working, feature-complete v1.0 with a signed release APK for submission.",
+      "End-to-end scan → parse → confirm → store pipeline running fully on-device for OCR, with cloud persistence via Firestore.",
+      "All planned scope completed: auth, scanning, OCR, auto-categorisation, manual entry, history, monthly charts, and edit/delete.",
+    ],
+  }
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);

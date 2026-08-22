@@ -2,17 +2,17 @@ import type { NavItem, SocialLink } from "./types";
 
 export const site = {
   name: "Denis Cercasin",
-  role: "Business Informatics",
+  role: "Business Information Systems",
   /** Used in <title> templates and structured data. */
-  title: "Denis Cercasin — Business Informatics, Software & AI",
+  title: "Denis Cercasin — Business Information Systems, Process & Automation",
   tagline:
-    "Business Informatics student working across software engineering, artificial intelligence, and product design.",
+    "Business Information Systems student working across enterprise software, process automation, and data-driven transformation.",
   description:
-    "Denis Cercasin is a Business Informatics student building at the intersection of software engineering, artificial intelligence, business, and product design. Selected projects, writing, and background.",
+    "Denis Cercasin is a Business Information Systems student with experience at SAP and Mercedes-Benz across process mining, automation, data analytics, and digital transformation. Selected projects, writing, and background.",
   /** Canonical production URL — update on deploy. */
   url: "https://deniscercasin.com",
   email: "deniscercasin@gmail.com",
-  location: "Remote, worldwide",
+  location: "Berlin, Germany",
   availability: "Open to a 6-month internship from January 2027",
 } as const;
 
@@ -20,7 +20,8 @@ export const primaryNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/writing" },
+  // Blog archived for now — restore this link when articles go live again.
+  // { label: "Blog", href: "/writing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -32,12 +33,12 @@ export const socials: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/deniscercasin",
-    handle: "in/deniscercasin",
+    href: "https://www.linkedin.com/in/denis-cercasin",
+    handle: "in/denis-cercasin",
   },
   {
     label: "GitHub",
-    href: "https://github.com/deniscercasin",
-    handle: "@deniscercasin",
+    href: "https://github.com/DenisCercasin",
+    handle: "@DenisCercasin",
   },
 ];
