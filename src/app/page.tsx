@@ -42,9 +42,11 @@ const doors = [
 /** A simple, static availability strip — a plain hairline banner, no motion. */
 function AvailabilityBanner() {
   return (
-    <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-hairline-strong px-5 py-3.5">
+    <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-hairline-strong px-4 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
       <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-      <span className="text-body font-medium text-ink">{site.availability}</span>
+      <span className="whitespace-nowrap text-[0.78rem] font-medium text-ink sm:whitespace-normal sm:text-body">
+        {site.availability}
+      </span>
     </div>
   );
 }
@@ -61,8 +63,10 @@ export default function HomePage() {
             <AvailabilityBanner />
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
+          <div className="mt-8 grid grid-cols-1 items-center gap-8 md:mt-10 md:gap-10 lg:grid-cols-12 lg:gap-16">
+            {/* On mobile the words fill the first screen so the portrait stays
+                below the fold — the hero reads as a clean, deliberate opening. */}
+            <div className="flex min-h-[calc(100svh-13rem)] flex-col justify-center lg:col-span-7 lg:block lg:min-h-0">
               <Reveal delay={0.06}>
                 <h1 className="text-display-1 text-balance">
                   Welcome, <br />my name is Denis. Nice to meet&nbsp;you.
@@ -85,13 +89,13 @@ export default function HomePage() {
 
             <div className="lg:col-span-5">
               <Reveal delay={0.1}>
-                <div className="relative">
+                <div className="relative mx-auto max-w-[220px] sm:max-w-[280px] lg:mx-0 lg:max-w-none">
                   <CoverImage
                     src="/images/portrait.jpg"
                     alt="Portrait of Denis Cercasin."
                     ratio="4/5"
                     priority
-                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    sizes="(min-width: 1024px) 40vw, 220px"
                   />
                 </div>
               </Reveal>

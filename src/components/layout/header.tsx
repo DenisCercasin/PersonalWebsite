@@ -41,9 +41,11 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-colors duration-[var(--animate-duration-base)]",
-        scrolled
-          ? "border-b border-hairline bg-paper/85 backdrop-blur-md"
-          : "border-b border-transparent",
+        open
+          ? "border-b border-hairline bg-paper"
+          : scrolled
+            ? "border-b border-hairline bg-paper/85 backdrop-blur-md"
+            : "border-b border-transparent",
       )}
     >
       <Container className="flex h-16 items-center justify-between md:h-20">

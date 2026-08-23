@@ -36,7 +36,7 @@ export function PageHeader({
       className={cn(
         "pt-8 md:pt-12",
         scrollTo
-          ? "flex min-h-[calc(100svh-5rem)] flex-col pb-10"
+          ? "flex flex-col pb-10 md:min-h-[calc(100svh-5rem)]"
           : "pb-[var(--spacing-section-sm)]",
         className,
       )}

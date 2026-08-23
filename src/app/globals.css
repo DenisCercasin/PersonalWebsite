@@ -132,11 +132,17 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-    /* Section-to-section snap for full-height panels (opt-in per section via
-       .snap-section). Harmless on pages without snap targets. Offset the sticky
-       header so snapped/anchored content never hides beneath it. */
-    scroll-snap-type: y proximity;
+    /* Offset the sticky header so snapped/anchored content never hides beneath it. */
     scroll-padding-top: 5rem;
+  }
+
+  /* Section-to-section snap for full-height panels (opt-in per section via
+     .snap-section). Enabled on larger screens only — on mobile it fights
+     anchor/smooth scrolling and makes panels feel like they "jump". */
+  @media (min-width: 768px) {
+    html {
+      scroll-snap-type: y proximity;
+    }
   }
 
   body {
@@ -243,11 +249,15 @@
     background-color: var(--color-hairline);
   }
 
-  /* Full-height landing panel that snaps into place when scrolled near. */
-  .snap-section {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    min-height: calc(100svh - 5rem);
+  /* Full-height landing panel that snaps into place when scrolled near.
+     On mobile, panels flow at their natural height (no forced full-screen,
+     no snap) so sections read clearly and scrolling stays smooth. */
+  @media (min-width: 768px) {
+    .snap-section {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      min-height: calc(100svh - 5rem);
+    }
   }
 
   /* Hide the native scrollbar on custom sliders (motion is driven by scroll). */

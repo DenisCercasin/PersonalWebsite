@@ -104,7 +104,7 @@ export function CvViewer({ file }: CvViewerProps) {
               {/* Document */}
               <div className="min-h-0 flex-1 overflow-hidden rounded-[var(--radius-lg)] border border-paper/20 bg-paper shadow-2xl">
                 <iframe
-                  src={`${file}#view=FitH`}
+                  src={`${file}#view=Fit&zoom=page-fit`}
                   title="Denis Cercasin — CV"
                   className="h-full w-full"
                 />
