@@ -1,4 +1,4 @@
-# Denis Cercasin — Personal Portfolio
+# Denis Cercasin - Personal Portfolio
 
 An editorial, typography-led portfolio for a Business Informatics student working
 across software engineering, artificial intelligence, business, product, and

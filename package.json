@@ -2,7 +2,7 @@
   "name": "denis-cercasin-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio for Denis Cercasin — Business Informatics, software, AI, product & design.",
+  "description": "Personal portfolio for Denis Cercasin - Business Informatics, software, AI, product & design.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
