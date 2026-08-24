@@ -25,7 +25,10 @@ export function Timeline({ items }: TimelineProps) {
     <ol className="relative">
       {items.map((item, i) => (
         <Reveal as="li" key={item.id} delay={i * 0.04}>
-          <div className="grid grid-cols-1 gap-4 border-t border-hairline py-9 md:grid-cols-12 md:gap-8">
+          <div
+            className={`grid grid-cols-1 gap-4 py-9 md:grid-cols-12 md:gap-8 ${
+            i === 0 ? "" : "border-t border-hairline"
+          }`}>
             <div className="md:col-span-3">
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft tabular">
                 {item.start} &mdash; {item.end}

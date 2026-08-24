@@ -29,12 +29,15 @@ export function Tag({ children, className, variant = "outline" }: TagProps) {
 }
 
 interface StatusDotProps {
+  /** Canonical status value — drives the dot state (kept in English). */
   status: string;
+  /** Localized text to display; defaults to the raw status. */
+  label?: string;
   className?: string;
 }
 
 /** A small labelled status indicator (Live / In progress / etc.). */
-export function StatusIndicator({ status, className }: StatusDotProps) {
+export function StatusIndicator({ status, label, className }: StatusDotProps) {
   const live = status.toLowerCase() === "live" || status.toLowerCase() === "in progress";
   return (
     <span
@@ -50,7 +53,7 @@ export function StatusIndicator({ status, className }: StatusDotProps) {
         )}
         aria-hidden="true"
       />
-      {status}
+      {label ?? status}
     </span>
   );
 }

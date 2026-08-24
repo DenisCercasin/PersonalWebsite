@@ -1,12 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
-import { primaryNav, site, socials } from "@/content/site";
+import { Link, usePathname } from "@/i18n/navigation";
+import { primaryNav } from "@/content/site";
+import type { SiteContent } from "@/content/bundle";
+import type { SocialLink } from "@/content/types";
 import { Container } from "./container";
 
-export function Footer() {
+interface FooterProps {
+  site: SiteContent;
+  socials: SocialLink[];
+}
+
+export function Footer({ site, socials }: FooterProps) {
+  const t = useTranslations();
   const year = new Date().getFullYear();
   const pathname = usePathname();
   const showCta = pathname !== "/contact";
@@ -18,20 +26,19 @@ export function Footer() {
         {showCta && (
           <div className="flex flex-col gap-8 border-b border-hairline pb-[var(--spacing-section-sm)] md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="eyebrow mb-5">Get in touch</p>
+              <p className="eyebrow mb-5">{t("footer.ctaEyebrow")}</p>
               <h2 className="text-display-1 text-balance">
-                Have a problem worth solving?
+                {t("footer.ctaTitle")}
               </h2>
               <p className="mt-4 max-w-md text-body-lg text-ink-soft">
-                I&rsquo;m open to a 6-month internship from January 2027. <br />If our interests overlap,
-                I&rsquo;d be glad to hear from you.
+                {t.rich("footer.ctaBody", { br: () => <br /> })}
               </p>
             </div>
             <Link
               href="/contact"
               className="group inline-flex items-center gap-3 self-start rounded-[var(--radius-full)] bg-ink px-6 py-4 text-paper transition-colors duration-[var(--animate-duration-base)] hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:self-auto"
             >
-              <span className="font-medium">Start a conversation</span>
+              <span className="font-medium">{t("footer.ctaButton")}</span>
               <ArrowUpRight className="size-4 transition-transform duration-[var(--animate-duration-base)] ease-[var(--ease-out-quart)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
@@ -46,8 +53,8 @@ export function Footer() {
             <p className="mt-3 max-w-xs text-small text-ink-soft">{site.tagline}</p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="eyebrow mb-4">Site</p>
+          <nav aria-label={t("a11y.footerNav")}>
+            <p className="eyebrow mb-4">{t("footer.siteHeading")}</p>
             <ul className="flex flex-col gap-2.5">
               {primaryNav.map((item) => (
                 <li key={item.href}>
@@ -55,7 +62,7 @@ export function Footer() {
                     href={item.href}
                     className="link-underline text-small text-ink-soft hover:text-ink"
                   >
-                    {item.label}
+                    {t(`nav.${item.key}`)}
                   </Link>
                 </li>
               ))}
@@ -63,7 +70,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="eyebrow mb-4">Elsewhere</p>
+            <p className="eyebrow mb-4">{t("footer.elsewhereHeading")}</p>
             <ul className="flex flex-col gap-2.5">
               {socials.map((s) => (
                 <li key={s.label}>
@@ -86,7 +93,7 @@ export function Footer() {
             &copy; {year} {site.name}
           </p>
           <p className="font-mono uppercase tracking-[0.08em]">
-            {site.location} &middot; Built with intent
+            {site.location} &middot; {t("footer.builtWithIntent")}
           </p>
         </div>
       </Container>

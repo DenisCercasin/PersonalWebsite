@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";

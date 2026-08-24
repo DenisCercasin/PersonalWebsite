@@ -1,5 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { Article } from "@/content/types";
 import { Tag } from "@/components/ui/tag";
 import { formatMonthYear, readingTimeFromWords } from "@/lib/utils";
@@ -15,6 +16,8 @@ export function ArticleCard({
   variant = "compact",
   priority = false,
 }: ArticleCardProps) {
+  const t = useTranslations("common");
+  const tCat = useTranslations("categories");
   const href = `/writing/${article.slug}`;
   const meta = (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink-muted">
@@ -46,8 +49,8 @@ export function ArticleCard({
           </div>
           <div className="lg:order-1">
             <div className="mb-4 flex items-center gap-3">
-              <Tag>{article.category}</Tag>
-              <span className="eyebrow">Featured</span>
+              <Tag>{tCat(article.category)}</Tag>
+              <span className="eyebrow">{t("featured")}</span>
             </div>
             <h3 className="text-display-2 text-ink text-balance">{article.title}</h3>
             <p className="mt-4 max-w-md text-body-lg text-ink-soft text-pretty">
@@ -64,7 +67,7 @@ export function ArticleCard({
     return (
       <Link
         href={href}
-        className="group grid grid-cols-1 gap-3 border-t border-hairline py-8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:grid-cols-12 md:gap-8"
+        className="group grid grid-cols-1 gap-3 border-t border-hairline py-8 max-sm:border-t-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent md:grid-cols-12 md:gap-8"
       >
         <div className="md:col-span-3">{meta}</div>
         <div className="md:col-span-7">
@@ -74,7 +77,7 @@ export function ArticleCard({
           <p className="mt-2 max-w-xl text-small text-ink-soft">{article.excerpt}</p>
         </div>
         <div className="md:col-span-2 md:text-right">
-          <Tag>{article.category}</Tag>
+          <Tag>{tCat(article.category)}</Tag>
         </div>
       </Link>
     );
@@ -99,7 +102,7 @@ export function ArticleCard({
           />
         </div>
         <div className="mb-3">
-          <Tag>{article.category}</Tag>
+          <Tag>{tCat(article.category)}</Tag>
         </div>
         <h3 className="text-title text-ink transition-colors group-hover:text-accent">
           {article.title}

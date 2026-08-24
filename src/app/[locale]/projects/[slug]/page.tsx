@@ -1,38 +1,39 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { CoverImage } from "@/components/media/cover-image";
 import { StatusIndicator, Tag } from "@/components/ui/tag";
 import { TextLink } from "@/components/ui/text-link";
 import { ProjectCard } from "@/components/cards/project-card";
-import {
-  getProject,
-  getRelatedProjects,
-  projects,
-} from "@/content/projects";
+import { getProject, getProjects, getRelatedProjects } from "@/content";
 import { site } from "@/content/site";
+import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  // Slugs are shared across locales; the [locale] segment is expanded by the
+  // parent layout's generateStaticParams.
+  return getProjects(routing.defaultLocale).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProject(slug);
+  const { locale, slug } = await params;
+  const project = getProject(locale, slug);
   if (!project) return {};
+  const path = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
+    alternates: { canonical: locale === "en" ? path : `/${locale}${path}` },
     openGraph: {
       title: `${project.title} — ${site.name}`,
       description: project.summary,
@@ -73,13 +74,18 @@ function CaseSection({
 export default async function ProjectDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const project = getProject(slug);
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("projectDetail");
+  const tCat = await getTranslations("categories");
+  const tStatus = await getTranslations("statuses");
+
+  const project = getProject(locale, slug);
   if (!project) notFound();
 
-  const related = getRelatedProjects(slug);
+  const related = getRelatedProjects(locale, slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,13 +108,16 @@ export default async function ProjectDetailPage({
             className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
           >
             <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-            All projects
+            {t("back")}
           </Link>
         </Reveal>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Tag>{project.category}</Tag>
-          <StatusIndicator status={project.status} />
+          <Tag>{tCat(project.category)}</Tag>
+          <StatusIndicator
+            status={project.status}
+            label={tStatus(project.status)}
+          />
           <span className="font-mono text-[0.72rem] tracking-[0.06em] text-ink-muted tabular">
             {project.year}
           </span>
@@ -127,23 +136,23 @@ export default async function ProjectDetailPage({
         <Reveal delay={0.15}>
           <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-hairline pt-8 sm:grid-cols-4">
             <div>
-              <dt className="eyebrow mb-2">Role</dt>
+              <dt className="eyebrow mb-2">{t("role")}</dt>
               <dd className="text-small text-ink">{project.role}</dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2">Year</dt>
+              <dt className="eyebrow mb-2">{t("year")}</dt>
               <dd className="text-small text-ink tabular">{project.year}</dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2">Status</dt>
-              <dd className="text-small text-ink">{project.status}</dd>
+              <dt className="eyebrow mb-2">{t("status")}</dt>
+              <dd className="text-small text-ink">{tStatus(project.status)}</dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2">Category</dt>
-              <dd className="text-small text-ink">{project.category}</dd>
+              <dt className="eyebrow mb-2">{t("category")}</dt>
+              <dd className="text-small text-ink">{tCat(project.category)}</dd>
             </div>
             <div className="col-span-2 sm:col-span-4">
-              <dt className="eyebrow mb-2">Tools &amp; technologies</dt>
+              <dt className="eyebrow mb-2">{t("tools")}</dt>
               <dd className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <Tag key={tech} variant="quiet">
@@ -154,7 +163,7 @@ export default async function ProjectDetailPage({
             </div>
             {project.links && project.links.length > 0 && (
               <div className="col-span-2 sm:col-span-4">
-                <dt className="eyebrow mb-2">Links</dt>
+                <dt className="eyebrow mb-2">{t("links")}</dt>
                 <dd className="flex flex-wrap gap-5">
                   {project.links.map((link) => (
                     <TextLink
@@ -182,6 +191,7 @@ export default async function ProjectDetailPage({
             ratio={project.cover.ratio ?? "16/9"}
             priority
             sizes="(min-width: 1024px) 80vw, 100vw"
+            className="border border-ink"
           />
         </Reveal>
       </Container>
@@ -189,7 +199,7 @@ export default async function ProjectDetailPage({
       {/* Body */}
       <Container className="mt-[var(--spacing-section)]">
         {project.problem && (
-          <CaseSection label="The problem">
+          <CaseSection label={t("problem")}>
             <p className="max-w-2xl text-title font-display leading-snug text-ink text-pretty">
               {project.problem}
             </p>
@@ -197,13 +207,13 @@ export default async function ProjectDetailPage({
         )}
 
         {project.context && (
-          <CaseSection label="Context">
+          <CaseSection label={t("context")}>
             <p className="prose">{project.context}</p>
           </CaseSection>
         )}
 
         {project.process && project.process.length > 0 && (
-          <CaseSection label="Process">
+          <CaseSection label={t("process")}>
             <div className="flex flex-col gap-12">
               {project.process.map((block) => (
                 <div key={block.heading}>
@@ -232,7 +242,7 @@ export default async function ProjectDetailPage({
         )}
 
         {project.research && project.research.length > 0 && (
-          <CaseSection label="Research">
+          <CaseSection label={t("research")}>
             <ul className="flex flex-col gap-5">
               {project.research.map((item, i) => (
                 <li key={i} className="flex gap-5 border-b border-hairline pb-5">
@@ -247,7 +257,7 @@ export default async function ProjectDetailPage({
         )}
 
         {project.decisions && project.decisions.length > 0 && (
-          <CaseSection label="Key decisions">
+          <CaseSection label={t("decisions")}>
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               {project.decisions.map((d) => (
                 <div key={d.title} className="border-t border-ink pt-5">
@@ -260,7 +270,7 @@ export default async function ProjectDetailPage({
         )}
 
         {project.implementation && project.implementation.length > 0 && (
-          <CaseSection label="Implementation">
+          <CaseSection label={t("implementation")}>
             <div className="flex flex-col gap-12">
               {project.implementation.map((block) => (
                 <div key={block.heading}>
@@ -278,7 +288,7 @@ export default async function ProjectDetailPage({
 
         {/* Gallery */}
         {project.gallery && project.gallery.length > 0 && (
-          <CaseSection label="Gallery">
+          <CaseSection label={t("gallery")}>
             <div className="flex flex-col gap-10">
               {project.gallery.map((img) => (
                 <figure key={img.src}>
@@ -306,7 +316,7 @@ export default async function ProjectDetailPage({
         )}
 
         {project.outcomes && project.outcomes.length > 0 && (
-          <CaseSection label="Outcomes">
+          <CaseSection label={t("outcomes")}>
             <ul className="flex flex-col gap-6">
               {project.outcomes.map((item, i) => (
                 <li key={i} className="flex items-baseline gap-5">
@@ -324,7 +334,7 @@ export default async function ProjectDetailPage({
         )}
 
         {project.lessons && project.lessons.length > 0 && (
-          <CaseSection label="Lessons learned">
+          <CaseSection label={t("lessons")}>
             <ul className="flex flex-col gap-4">
               {project.lessons.map((item, i) => (
                 <li
@@ -344,7 +354,7 @@ export default async function ProjectDetailPage({
         <Container className="mt-[var(--spacing-section)] border-t border-hairline pt-14">
           <p className="eyebrow mb-10 flex items-center gap-2.5">
             <span className="inline-block h-px w-8 bg-accent" aria-hidden="true" />
-            Related work
+            {t("related")}
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
             {related.map((p) => (

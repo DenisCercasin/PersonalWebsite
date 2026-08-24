@@ -1,0 +1,208 @@
+{
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "writing": "Blog",
+    "contact": "Contact"
+  },
+  "common": {
+    "allProjects": "All projects",
+    "readOn": "Read on",
+    "filterAll": "All",
+    "role": "Role",
+    "year": "Year",
+    "builtWith": "Built with",
+    "featured": "Featured",
+    "inProgress": "In progress"
+  },
+  "categories": {
+    "Software Engineering": "Software Engineering",
+    "Artificial Intelligence": "Artificial Intelligence",
+    "Product": "Product",
+    "Design": "Design",
+    "Business": "Business",
+    "Research": "Research",
+    "Engineering": "Engineering",
+    "Notes": "Notes"
+  },
+  "statuses": {
+    "Live": "Live",
+    "In progress": "In progress",
+    "Completed": "Completed",
+    "Archived": "Archived",
+    "Concept": "Concept"
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch",
+    "ru": "Русский"
+  },
+  "cv": {
+    "view": "View CV",
+    "title": "Curriculum Vitae",
+    "openInNewTab": "Open in new tab",
+    "download": "Download",
+    "previewLabel": "CV preview",
+    "close": "Close CV preview",
+    "documentTitle": "Denis Cercasin — CV"
+  },
+  "home": {
+    "metaTitle": "Denis Cercasin — Business Information Systems, Process & Automation",
+    "heroTitle": "Welcome, <br></br>my name is Denis. Nice to meet you.",
+    "heroLead": "Tech, business, sport. I build software, explore ideas, and turn interesting problems into working things. <br></br>Somewhere in the world, currently in Singapore.",
+    "ctaSeeWork": "See my work",
+    "proofEyebrow": "01 — A recent piece",
+    "proofTitle": "From idea to working product.",
+    "wayfindingEyebrow": "02 — Where to go next",
+    "wayfindingTitle": "Pick the door that fits what you came for.",
+    "doors": {
+      "about": {
+        "label": "About",
+        "line": "Who I am, how I think about building things, and what I care about."
+      },
+      "experience": {
+        "label": "Experience",
+        "line": "Roles, studies, certifications, and skills that shaped how I approach problems."
+      },
+      "blog": {
+        "label": "Blog",
+        "line": "Occasional notes from things I’m building, learning, or curious about."
+      }
+    }
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Denis Cercasin — a Business Information Systems student at HWR Berlin with experience at SAP and Mercedes-Benz across process mining, automation, and digital transformation. Who I am, what I value, the languages I speak, and my toolkit.",
+    "heroEyebrow": "About",
+    "heroTitle": "A generalist working the seam between systems and the reasons for them.",
+    "heroIntro": "Ambitious, curious, global, competitive, with a habit of figuring things out.",
+    "whoEyebrow": "01 — Who I am",
+    "whoTitle": "A little about me.",
+    "beyondEyebrow": "02 — Beyond the work",
+    "beyondTitle": "The parts that don't fit on a CV.",
+    "beyondIntro": "Hobbies, habits, and some things I'm quietly proud of.",
+    "valuesEyebrow": "03 — What I value",
+    "valuesTitle": "How I like to work.",
+    "languagesEyebrow": "04 — Languages",
+    "languagesTitle": "The languages I work in.",
+    "toolkitEyebrow": "05 — Tools, technologies & domains",
+    "toolkitTitle": "A working toolkit, not a badge collection."
+  },
+  "experience": {
+    "metaTitle": "Experience & CV",
+    "metaDescription": "The background of Denis Cercasin — professional experience, internships, education, selected achievements, and skills.",
+    "heroEyebrow": "Experience & CV",
+    "heroTitle": "Work, studies, certifications, and skills.",
+    "heroIntro": "Scroll through the details, or jump straight to my CV.",
+    "workEyebrow": "01 — Experience & internships",
+    "workTitle": "Where I've worked.",
+    "educationEyebrow": "02 — Education",
+    "educationTitle": "Where I studied.",
+    "achievementsEyebrow": "03 — Selected achievements",
+    "achievementsTitle": "A few things worth noting.",
+    "achievementsLabel": "Achievements",
+    "certificationsLabel": "Certifications",
+    "skillsEyebrow": "04 — Skills",
+    "skillsTitle": "The skills behind the work."
+  },
+  "projects": {
+    "metaTitle": "Projects",
+    "metaDescription": "Selected projects by Denis Cercasin across software engineering, artificial intelligence, product, design, and business.",
+    "heroEyebrow": "Projects",
+    "heroTitle": "Things I’ve built, designed, and worked on.",
+    "heroIntro": "Software, product, data, university projects, and a few things that don’t fit neatly into one box.",
+    "browse": "Browse projects",
+    "filterLabel": "Filter projects by category",
+    "empty": "Nothing here yet in this category."
+  },
+  "writing": {
+    "metaTitle": "Writing",
+    "metaDescription": "A personal archive of essays and notes by Denis Cercasin on AI products, software engineering, product thinking, and design.",
+    "emptyEyebrow": "Writing",
+    "emptyTitle": "Nothing published yet.",
+    "emptyIntro": "Occasional notes from things I am building, learning, or curious about. A few pieces are in the works — check back soon.",
+    "heroEyebrow": "Writing",
+    "heroTitle": "A working archive, not a news feed.",
+    "heroIntro": "Occasional notes from things I am building, learning, or curious about. Written to think, not to publish on a schedule.",
+    "focusEyebrow": "01 — In focus",
+    "focusTitle": "The one I'd hand you first.",
+    "archiveEyebrow": "02 — The archive",
+    "archiveTitle": "Everything else, by date.",
+    "filterLabel": "Filter writing by category",
+    "empty": "Nothing filed here yet."
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Get in touch with Denis Cercasin — open to internships and collaborations across software, AI, and product for 2026.",
+    "eyebrow": "Contact",
+    "title": "Let’s find out if our interests overlap.",
+    "intro": "I’m open to a 6-month internship from January 2027. <br></br>I’m particularly interested in roles at the intersection of technology, product, and business.",
+    "formHeading": "Or send a note"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "optional": "Optional",
+    "send": "Send message",
+    "errorName": "Please add your name.",
+    "errorEmail": "Please add an email address.",
+    "errorEmailInvalid": "That email doesn’t look right.",
+    "errorMessage": "A short message helps me reply well.",
+    "subjectFallback": "Portfolio enquiry from {name}",
+    "successTitle": "Your message is ready to send.",
+    "successBody": "I’ve opened your email client with everything filled in. If nothing appeared, write to me directly at"
+  },
+  "projectDetail": {
+    "back": "All projects",
+    "role": "Role",
+    "year": "Year",
+    "status": "Status",
+    "category": "Category",
+    "tools": "Tools & technologies",
+    "links": "Links",
+    "problem": "The problem",
+    "context": "Context",
+    "process": "Process",
+    "research": "Research",
+    "decisions": "Key decisions",
+    "implementation": "Implementation",
+    "gallery": "Gallery",
+    "outcomes": "Outcomes",
+    "lessons": "Lessons learned",
+    "related": "Related work"
+  },
+  "articleDetail": {
+    "back": "All writing",
+    "references": "References",
+    "keepReading": "Keep reading"
+  },
+  "footer": {
+    "ctaEyebrow": "Get in touch",
+    "ctaTitle": "Have a problem worth solving?",
+    "ctaBody": "I’m open to a 6-month internship from January 2027. <br></br>If our interests overlap, I’d be glad to hear from you.",
+    "ctaButton": "Start a conversation",
+    "siteHeading": "Site",
+    "elsewhereHeading": "Elsewhere",
+    "builtWithIntent": "Built with intent"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page wandered off the grid.",
+    "body": "The link may be old, or the page may have moved. Here’s the way back.",
+    "backHome": "Back home",
+    "suggestedLabel": "Suggested pages"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "footerNav": "Footer",
+    "home": "{name} — home"
+  }
+}

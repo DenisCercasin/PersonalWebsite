@@ -1,6 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import type { Project } from "@/content/types";
 import { StatusIndicator, Tag } from "@/components/ui/tag";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,9 @@ export function ProjectCard({
   index,
   priority = false,
 }: ProjectCardProps) {
+  const t = useTranslations("common");
+  const tCat = useTranslations("categories");
+  const tStatus = useTranslations("statuses");
   const href = `/projects/${project.slug}`;
 
   if (variant === "compact") {
@@ -29,7 +33,7 @@ export function ProjectCard({
       >
         <article className="flex flex-col gap-5">
           <div
-            className="cover-frame relative overflow-hidden rounded-[var(--radius-md)]"
+            className="cover-frame relative overflow-hidden rounded-[var(--radius-md)] border border-ink"
             style={{ aspectRatio: project.cover.ratio ?? "16/10" }}
           >
             <Image
@@ -43,7 +47,7 @@ export function ProjectCard({
           </div>
           <div>
             <div className="mb-2 flex items-center gap-3">
-              <Tag>{project.category}</Tag>
+              <Tag>{tCat(project.category)}</Tag>
               <span className="font-mono text-[0.7rem] tracking-[0.06em] text-ink-muted tabular">
                 {project.year}
               </span>
@@ -64,7 +68,7 @@ export function ProjectCard({
       <article className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="lg:col-span-7">
           <div
-            className="cover-frame relative overflow-hidden rounded-[var(--radius-lg)]"
+            className="cover-frame relative overflow-hidden rounded-[var(--radius-lg)] border border-ink"
             style={{ aspectRatio: project.cover.ratio ?? "16/10" }}
           >
             <Image
@@ -85,8 +89,11 @@ export function ProjectCard({
                 {String(index).padStart(2, "0")}
               </span>
             )}
-            <Tag>{project.category}</Tag>
-            <StatusIndicator status={project.status} />
+            <Tag>{tCat(project.category)}</Tag>
+            <StatusIndicator
+              status={project.status}
+              label={tStatus(project.status)}
+            />
           </div>
 
           <h3 className="mt-5 flex items-start gap-2 text-display-2 text-ink">
@@ -103,15 +110,15 @@ export function ProjectCard({
 
           <dl className="mt-7 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-hairline pt-6">
             <div>
-              <dt className="eyebrow mb-1.5">Role</dt>
+              <dt className="eyebrow mb-1.5">{t("role")}</dt>
               <dd className="text-small text-ink">{project.role}</dd>
             </div>
             <div>
-              <dt className="eyebrow mb-1.5">Year</dt>
+              <dt className="eyebrow mb-1.5">{t("year")}</dt>
               <dd className="text-small text-ink tabular">{project.year}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="eyebrow mb-1.5">Built with</dt>
+              <dt className="eyebrow mb-1.5">{t("builtWith")}</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {project.stack.slice(0, 5).map((tech) => (
                   <span

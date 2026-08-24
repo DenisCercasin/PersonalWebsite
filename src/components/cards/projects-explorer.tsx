@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Project, ProjectCategory } from "@/content/types";
 import { ProjectCard } from "./project-card";
@@ -14,6 +15,7 @@ interface ProjectsExplorerProps {
 type Filter = "All" | ProjectCategory;
 
 export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
+  const t = useTranslations();
   const reduced = usePrefersReducedMotion();
   const categories = useMemo<Filter[]>(() => {
     const set = new Set<ProjectCategory>(projects.map((p) => p.category));
@@ -32,7 +34,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       {/* Filter chips */}
       <div
         role="tablist"
-        aria-label="Filter projects by category"
+        aria-label={t("projects.filterLabel")}
         className="flex flex-wrap gap-2"
       >
         {categories.map((cat) => {
@@ -51,7 +53,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                   : "border-hairline-strong text-ink-soft hover:border-ink hover:text-ink",
               )}
             >
-              {cat}
+              {cat === "All" ? t("common.filterAll") : t(`categories.${cat}`)}
             </button>
           );
         })}
@@ -71,6 +73,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="max-sm:[&:not(:first-child)]:before:mx-auto max-sm:[&:not(:first-child)]:before:mb-12 max-sm:[&:not(:first-child)]:before:block max-sm:[&:not(:first-child)]:before:w-1/1 max-sm:[&:not(:first-child)]:before:border-t max-sm:[&:not(:first-child)]:before:border-dashed max-sm:[&:not(:first-child)]:before:border-ink-muted max-sm:[&:not(:first-child)]:before:content-['']"
             >
               <ProjectCard project={project} variant="compact" priority={i < 3} />
             </motion.div>
@@ -79,9 +82,7 @@ export function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       </motion.div>
 
       {filtered.length === 0 && (
-        <p className="mt-12 text-body text-ink-soft">
-          Nothing here yet in this category.
-        </p>
+        <p className="mt-12 text-body text-ink-soft">{t("projects.empty")}</p>
       )}
     </div>
   );

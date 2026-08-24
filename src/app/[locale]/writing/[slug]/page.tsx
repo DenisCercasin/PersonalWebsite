@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { CoverImage } from "@/components/media/cover-image";
@@ -9,30 +10,28 @@ import { Tag } from "@/components/ui/tag";
 import { TextLink } from "@/components/ui/text-link";
 import { ArticleBody } from "@/components/writing/article-body";
 import { ArticleCard } from "@/components/cards/article-card";
-import {
-  articles,
-  getArticle,
-  getRelatedArticles,
-} from "@/content/articles";
+import { getArticle, getArticles, getRelatedArticles } from "@/content";
 import { site } from "@/content/site";
+import { routing } from "@/i18n/routing";
 import { formatLongDate, readingTimeFromWords } from "@/lib/utils";
 
 export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+  return getArticles(routing.defaultLocale).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const article = getArticle(slug);
+  const { locale, slug } = await params;
+  const article = getArticle(locale, slug);
   if (!article) return {};
+  const path = `/writing/${article.slug}`;
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical: `/writing/${article.slug}` },
+    alternates: { canonical: locale === "en" ? path : `/${locale}${path}` },
     openGraph: {
       type: "article",
       title: `${article.title} — ${site.name}`,
@@ -47,13 +46,16 @@ export async function generateMetadata({
 export default async function ArticleDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const article = getArticle(slug);
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("articleDetail");
+
+  const article = getArticle(locale, slug);
   if (!article) notFound();
 
-  const related = getRelatedArticles(slug);
+  const related = getRelatedArticles(locale, slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,7 +79,7 @@ export default async function ArticleDetailPage({
             className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
           >
             <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-            All writing
+            {t("back")}
           </Link>
         </Reveal>
 
@@ -121,7 +123,7 @@ export default async function ArticleDetailPage({
           {/* References */}
           {article.references && article.references.length > 0 && (
             <section className="mt-16 border-t border-hairline pt-8">
-              <p className="eyebrow mb-5">References</p>
+              <p className="eyebrow mb-5">{t("references")}</p>
               <ol className="flex flex-col gap-3">
                 {article.references.map((ref, i) => (
                   <li key={i} className="flex gap-4 text-small text-ink-soft">
@@ -163,7 +165,7 @@ export default async function ArticleDetailPage({
         <Container className="mt-[var(--spacing-section)] border-t border-hairline pt-14">
           <p className="eyebrow mb-10 flex items-center gap-2.5">
             <span className="inline-block h-px w-8 bg-accent" aria-hidden="true" />
-            Keep reading
+            {t("keepReading")}
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
             {related.map((a) => (

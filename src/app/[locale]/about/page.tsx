@@ -1,32 +1,50 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { CoverImage } from "@/components/media/cover-image";
 import { BeyondSlider } from "@/components/about/beyond-slider";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { biography, credo, toolkit, values } from "@/content/about";
-import { languages } from "@/content/experience";
-import { site } from "@/content/site";
+import { getAbout, getExperienceContent } from "@/content";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Denis Cercasin — a Business Information Systems student at HWR Berlin with experience at SAP and Mercedes-Benz across process mining, automation, and digital transformation. Who I am, what I value, the languages I speak, and my toolkit.",
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "about" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: { canonical: locale === "en" ? "/about" : `/${locale}/about` },
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("about");
+  const tc = await getTranslations("common");
+
+  const { biography, credo, toolkit, values, beyond } = getAbout(locale);
+  const { languages } = getExperienceContent(locale);
+
   return (
     <>
       {/* Hero — its own full screen: big line + the line underneath, nothing else. */}
       <PageHeader
         className="snap-section border-b border-hairline"
-        eyebrow="About"
-        title="A generalist working the seam between systems and the reasons for them."
-        intro="Ambitious, curious, global, competitive, with a habit of figuring things out."
+        eyebrow={t("heroEyebrow")}
+        title={t("heroTitle")}
+        intro={t("heroIntro")}
         scrollTo="who-i-am"
-        scrollLabel="Read on"
+        scrollLabel={tc("readOn")}
       />
 
       {/* 01 — Who I am: bio + portrait */}
@@ -35,7 +53,7 @@ export default function AboutPage() {
         className="snap-section flex flex-col py-16 md:py-20"
       >
         <Container>
-          <SectionHeader eyebrow="01 — Who I am" title="A little about me." />
+          <SectionHeader eyebrow={t("whoEyebrow")} title={t("whoTitle")} />
           <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
               <Reveal>
@@ -51,9 +69,9 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-8">
-              <div className="max-w-2xl space-y-4 text-body leading-relaxed text-ink-soft">
+              <div className="max-w-2xl space-y-1 text-body leading-relaxed text-ink-soft">
                 {credo.map((line, i) => (
-                  <Reveal as="p" key={line} delay={i * 0.04} className="font-semibold text-ink">
+                  <Reveal as="p" key={line} delay={i * 0.04} className={`italic text-ink ${i === credo.length -1 ? "mb-8" : ""}`}>
                     {line}
                   </Reveal>
                 ))}
@@ -72,24 +90,24 @@ export default function AboutPage() {
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
           <SectionHeader
-            eyebrow="02 — Beyond the work"
-            title="The parts that don't fit on a CV."
-            intro="Hobbies, habits, and some things I'm quietly proud of."
+            eyebrow={t("beyondEyebrow")}
+            title={t("beyondTitle")}
+            intro={t("beyondIntro")}
           />
-          <BeyondSlider />
+          <BeyondSlider items={beyond} />
         </Container>
       </section>
 
       {/* 03 — What I value */}
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
-          <SectionHeader eyebrow="03 — What I value" title="How I like to work." />
+          <SectionHeader eyebrow={t("valuesEyebrow")} title={t("valuesTitle")} />
           <Stagger className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
             {values.map((value, i) => (
               <StaggerItem key={value.title}>
                 <div className="border-t border-hairline pt-6">
                   <span className="font-mono text-[0.72rem] text-ink-muted tabular">
-                    {String(i + 1).padStart(2, "0")}
+                    {["I", "II", "III", "IV"][i]}
                   </span>
                   <h3 className="mt-3 text-title text-ink">{value.title}</h3>
                   <p className="mt-2 max-w-md text-body text-ink-soft text-pretty">
@@ -106,8 +124,8 @@ export default function AboutPage() {
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
           <SectionHeader
-            eyebrow="04 — Languages"
-            title="The languages I work in."
+            eyebrow={t("languagesEyebrow")}
+            title={t("languagesTitle")}
           />
           <Stagger className="mt-12 grid grid-cols-1 gap-x-16 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
             {languages.map((l) => (
@@ -127,8 +145,8 @@ export default function AboutPage() {
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
           <SectionHeader
-            eyebrow="05 — Tools, technologies & domains"
-            title="A working toolkit, not a badge collection."
+            eyebrow={t("toolkitEyebrow")}
+            title={t("toolkitTitle")}
             intro=" "
           />
           <Stagger className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">

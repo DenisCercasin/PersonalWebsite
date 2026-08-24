@@ -1,0 +1,208 @@
+{
+  "nav": {
+    "about": "Über mich",
+    "experience": "Werdegang",
+    "projects": "Projekte",
+    "writing": "Blog",
+    "contact": "Kontakt"
+  },
+  "common": {
+    "allProjects": "Alle Projekte",
+    "readOn": "Weiterlesen",
+    "filterAll": "Alle",
+    "role": "Rolle",
+    "year": "Jahr",
+    "builtWith": "Gebaut mit",
+    "featured": "Hervorgehoben",
+    "inProgress": "In Arbeit"
+  },
+  "categories": {
+    "Software Engineering": "Softwareentwicklung",
+    "Artificial Intelligence": "Künstliche Intelligenz",
+    "Product": "Produkt",
+    "Design": "Design",
+    "Business": "Business",
+    "Research": "Forschung",
+    "Engineering": "Entwicklung",
+    "Notes": "Notizen"
+  },
+  "statuses": {
+    "Live": "Live",
+    "In progress": "In Arbeit",
+    "Completed": "Abgeschlossen",
+    "Archived": "Archiviert",
+    "Concept": "Konzept"
+  },
+  "languageSwitcher": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch",
+    "ru": "Русский"
+  },
+  "cv": {
+    "view": "Lebenslauf ansehen",
+    "title": "Lebenslauf",
+    "openInNewTab": "In neuem Tab öffnen",
+    "download": "Herunterladen",
+    "previewLabel": "Lebenslauf-Vorschau",
+    "close": "Lebenslauf-Vorschau schließen",
+    "documentTitle": "Denis Cercasin — Lebenslauf"
+  },
+  "home": {
+    "metaTitle": "Denis Cercasin — Wirtschaftsinformatik, Prozesse & Automatisierung",
+    "heroTitle": "Willkommen, <br></br>ich bin Denis. Schön, dich kennenzulernen.",
+    "heroLead": "Technik, Wirtschaft, Sport. Ich baue Software, erkunde Ideen und mache aus interessanten Problemen funktionierende Dinge. <br></br>Irgendwo auf der Welt, zurzeit in Singapur.",
+    "ctaSeeWork": "Meine Arbeit ansehen",
+    "proofEyebrow": "01 — Ein aktuelles Stück",
+    "proofTitle": "Von der Idee zum funktionierenden Produkt.",
+    "wayfindingEyebrow": "02 — Wohin als Nächstes",
+    "wayfindingTitle": "Wähl die Tür, die zu deinem Anliegen passt.",
+    "doors": {
+      "about": {
+        "label": "Über mich",
+        "line": "Wer ich bin, wie ich über das Bauen von Dingen denke und was mir wichtig ist."
+      },
+      "experience": {
+        "label": "Werdegang",
+        "line": "Rollen, Studium, Zertifikate und Fähigkeiten, die prägen, wie ich an Probleme herangehe."
+      },
+      "blog": {
+        "label": "Blog",
+        "line": "Gelegentliche Notizen zu Dingen, die ich baue, lerne oder auf die ich neugierig bin."
+      }
+    }
+  },
+  "about": {
+    "metaTitle": "Über mich",
+    "metaDescription": "Denis Cercasin — Wirtschaftsinformatik-Student an der HWR Berlin mit Erfahrung bei SAP und Mercedes-Benz in Process Mining, Automatisierung und digitaler Transformation. Wer ich bin, was mir wichtig ist, welche Sprachen ich spreche und mein Werkzeugkasten.",
+    "heroEyebrow": "Über mich",
+    "heroTitle": "Ein Generalist, der an der Naht zwischen Systemen und ihren Gründen arbeitet.",
+    "heroIntro": "Ehrgeizig, neugierig, global, wettbewerbsorientiert — mit der Angewohnheit, Dinge zu durchschauen.",
+    "whoEyebrow": "01 — Wer ich bin",
+    "whoTitle": "Ein wenig über mich.",
+    "beyondEyebrow": "02 — Jenseits der Arbeit",
+    "beyondTitle": "Die Teile, die nicht auf einen Lebenslauf passen.",
+    "beyondIntro": "Hobbys, Gewohnheiten und ein paar Dinge, auf die ich still stolz bin.",
+    "valuesEyebrow": "03 — Was mir wichtig ist",
+    "valuesTitle": "Wie ich gerne arbeite.",
+    "languagesEyebrow": "04 — Sprachen",
+    "languagesTitle": "Die Sprachen, in denen ich arbeite.",
+    "toolkitEyebrow": "05 — Werkzeuge, Technologien & Bereiche",
+    "toolkitTitle": "Ein arbeitender Werkzeugkasten, keine Abzeichensammlung."
+  },
+  "experience": {
+    "metaTitle": "Werdegang & Lebenslauf",
+    "metaDescription": "Der Hintergrund von Denis Cercasin — Berufserfahrung, Praktika, Ausbildung, ausgewählte Erfolge und Fähigkeiten.",
+    "heroEyebrow": "Werdegang & Lebenslauf",
+    "heroTitle": "Arbeit, Studium, Zertifikate und Fähigkeiten.",
+    "heroIntro": "Blättere durch die Details oder spring direkt zu meinem Lebenslauf.",
+    "workEyebrow": "01 — Berufserfahrung & Praktika",
+    "workTitle": "Wo ich gearbeitet habe.",
+    "educationEyebrow": "02 — Ausbildung",
+    "educationTitle": "Wo ich studiert habe.",
+    "achievementsEyebrow": "03 — Ausgewählte Erfolge",
+    "achievementsTitle": "Ein paar erwähnenswerte Dinge.",
+    "achievementsLabel": "Erfolge",
+    "certificationsLabel": "Zertifikate",
+    "skillsEyebrow": "04 — Fähigkeiten",
+    "skillsTitle": "Die Fähigkeiten hinter der Arbeit."
+  },
+  "projects": {
+    "metaTitle": "Projekte",
+    "metaDescription": "Ausgewählte Projekte von Denis Cercasin aus Softwareentwicklung, künstlicher Intelligenz, Produkt, Design und Business.",
+    "heroEyebrow": "Projekte",
+    "heroTitle": "Dinge, die ich gebaut, gestaltet und woran ich gearbeitet habe.",
+    "heroIntro": "Software, Produkt, Daten, Universitätsprojekte und ein paar Dinge, die in keine Schublade passen.",
+    "browse": "Projekte durchsehen",
+    "filterLabel": "Projekte nach Kategorie filtern",
+    "empty": "Hier gibt es in dieser Kategorie noch nichts."
+  },
+  "writing": {
+    "metaTitle": "Blog",
+    "metaDescription": "Ein persönliches Archiv von Essays und Notizen von Denis Cercasin zu KI-Produkten, Softwareentwicklung, Produktdenken und Design.",
+    "emptyEyebrow": "Blog",
+    "emptyTitle": "Noch nichts veröffentlicht.",
+    "emptyIntro": "Gelegentliche Notizen zu Dingen, die ich baue, lerne oder auf die ich neugierig bin. Ein paar Stücke sind in Arbeit — schau bald wieder vorbei.",
+    "heroEyebrow": "Blog",
+    "heroTitle": "Ein arbeitendes Archiv, kein Nachrichtenticker.",
+    "heroIntro": "Gelegentliche Notizen zu Dingen, die ich baue, lerne oder auf die ich neugierig bin. Geschrieben, um zu denken, nicht um nach Plan zu veröffentlichen.",
+    "focusEyebrow": "01 — Im Fokus",
+    "focusTitle": "Das, was ich dir zuerst reichen würde.",
+    "archiveEyebrow": "02 — Das Archiv",
+    "archiveTitle": "Alles Übrige, nach Datum.",
+    "filterLabel": "Texte nach Kategorie filtern",
+    "empty": "Hier ist noch nichts abgelegt."
+  },
+  "contact": {
+    "metaTitle": "Kontakt",
+    "metaDescription": "Nimm Kontakt mit Denis Cercasin auf — offen für Praktika und Kooperationen in Software, KI und Produkt für 2026.",
+    "eyebrow": "Kontakt",
+    "title": "Finden wir heraus, ob sich unsere Interessen überschneiden.",
+    "intro": "Ich bin offen für ein 6-monatiges Praktikum ab Januar 2027. <br></br>Besonders interessieren mich Rollen an der Schnittstelle von Technik, Produkt und Business.",
+    "formHeading": "Oder schreib mir eine Nachricht"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "E-Mail",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "optional": "Optional",
+    "send": "Nachricht senden",
+    "errorName": "Bitte gib deinen Namen an.",
+    "errorEmail": "Bitte gib eine E-Mail-Adresse an.",
+    "errorEmailInvalid": "Diese E-Mail sieht nicht richtig aus.",
+    "errorMessage": "Eine kurze Nachricht hilft mir, gut zu antworten.",
+    "subjectFallback": "Portfolio-Anfrage von {name}",
+    "successTitle": "Deine Nachricht ist bereit zum Senden.",
+    "successBody": "Ich habe dein E-Mail-Programm mit allem Ausgefüllten geöffnet. Falls nichts erschienen ist, schreib mir direkt an"
+  },
+  "projectDetail": {
+    "back": "Alle Projekte",
+    "role": "Rolle",
+    "year": "Jahr",
+    "status": "Status",
+    "category": "Kategorie",
+    "tools": "Werkzeuge & Technologien",
+    "links": "Links",
+    "problem": "Das Problem",
+    "context": "Kontext",
+    "process": "Prozess",
+    "research": "Recherche",
+    "decisions": "Zentrale Entscheidungen",
+    "implementation": "Umsetzung",
+    "gallery": "Galerie",
+    "outcomes": "Ergebnisse",
+    "lessons": "Gelernte Lektionen",
+    "related": "Verwandte Arbeiten"
+  },
+  "articleDetail": {
+    "back": "Alle Texte",
+    "references": "Quellen",
+    "keepReading": "Weiterlesen"
+  },
+  "footer": {
+    "ctaEyebrow": "Kontakt aufnehmen",
+    "ctaTitle": "Ein Problem, das sich zu lösen lohnt?",
+    "ctaBody": "Ich bin offen für ein 6-monatiges Praktikum ab Januar 2027. <br></br>Wenn sich unsere Interessen überschneiden, freue ich mich, von dir zu hören.",
+    "ctaButton": "Ein Gespräch beginnen",
+    "siteHeading": "Seite",
+    "elsewhereHeading": "Anderswo",
+    "builtWithIntent": "Mit Bedacht gebaut"
+  },
+  "notFound": {
+    "eyebrow": "Fehler 404",
+    "title": "Diese Seite hat sich verlaufen.",
+    "body": "Der Link ist vielleicht alt, oder die Seite ist umgezogen. Hier geht’s zurück.",
+    "backHome": "Zurück zur Startseite",
+    "suggestedLabel": "Vorgeschlagene Seiten"
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "primaryNav": "Haupt",
+    "mobileNav": "Mobil",
+    "footerNav": "Fußzeile",
+    "home": "{name} — Startseite"
+  }
+}

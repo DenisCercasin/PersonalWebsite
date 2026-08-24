@@ -141,7 +141,8 @@ export interface Language {
 }
 
 export interface NavItem {
-  label: string;
+  /** Translation key under the `nav` namespace in messages/*.json. */
+  key: string;
   href: string;
 }
 

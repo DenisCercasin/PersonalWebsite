@@ -1,37 +1,58 @@
 import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Timeline } from "@/components/experience/timeline";
 import { CvViewer } from "@/components/experience/cv-viewer";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
-import {
-  achievements,
-  certifications,
-  cvFile,
-  education,
-  experience,
-  skillGroups,
-} from "@/content/experience";
+import { getExperienceContent } from "@/content";
 
-export const metadata: Metadata = {
-  title: "Experience & CV",
-  description:
-    "The background of Denis Cercasin — professional experience, internships, education, selected achievements, and skills.",
-  alternates: { canonical: "/experience" },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "experience" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: {
+      canonical: locale === "en" ? "/experience" : `/${locale}/experience`,
+    },
+  };
+}
 
-export default function ExperiencePage() {
+export default async function ExperiencePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("experience");
+  const tc = await getTranslations("common");
+
+  const {
+    achievements,
+    certifications,
+    cvFile,
+    education,
+    experience,
+    skillGroups,
+  } = getExperienceContent(locale);
+
   return (
     <>
       {/* Hero — its own full screen: masthead + a quick look at the CV. */}
       <PageHeader
         className="snap-section border-b border-hairline"
-        eyebrow="Experience & CV"
-        title="Work, studies, certifications, and skills."
-        intro="Scroll through the details, or jump straight to my CV."
+        eyebrow={t("heroEyebrow")}
+        title={t("heroTitle")}
+        intro={t("heroIntro")}
         scrollTo="experience"
-        scrollLabel="Read on"
+        scrollLabel={tc("readOn")}
       >
         <CvViewer file={cvFile} />
       </PageHeader>
@@ -42,10 +63,7 @@ export default function ExperiencePage() {
         className="snap-section flex flex-col py-16 md:py-20"
       >
         <Container>
-          <SectionHeader
-            eyebrow="01 — Experience & internships"
-            title="Where I've worked."
-          />
+          <SectionHeader eyebrow={t("workEyebrow")} title={t("workTitle")} />
           <div className="mt-10">
             <Timeline items={experience} />
           </div>
@@ -55,7 +73,10 @@ export default function ExperiencePage() {
       {/* 02 — Education */}
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
-          <SectionHeader eyebrow="02 — Education" title="Where I studied." />
+          <SectionHeader
+            eyebrow={t("educationEyebrow")}
+            title={t("educationTitle")}
+          />
           <div className="mt-10">
             <Timeline items={education} />
           </div>
@@ -66,12 +87,12 @@ export default function ExperiencePage() {
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
           <SectionHeader
-            eyebrow="03 — Selected achievements"
-            title="A few things worth noting."
+            eyebrow={t("achievementsEyebrow")}
+            title={t("achievementsTitle")}
           />
           <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="eyebrow mb-6">Achievements</p>
+              <p className="eyebrow mb-6">{t("achievementsLabel")}</p>
               <ul className="flex flex-col">
                 {achievements.map((a) => (
                   <li
@@ -90,7 +111,7 @@ export default function ExperiencePage() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow mb-6">Certifications</p>
+              <p className="eyebrow mb-6">{t("certificationsLabel")}</p>
               <ul className="flex flex-col">
                 {certifications.map((c) => (
                   <li
@@ -115,10 +136,7 @@ export default function ExperiencePage() {
       {/* 04 — Skills */}
       <section className="snap-section flex flex-col py-16 md:py-20">
         <Container>
-          <SectionHeader
-            eyebrow="04 — Skills"
-            title="The skills behind the work."
-          />
+          <SectionHeader eyebrow={t("skillsEyebrow")} title={t("skillsTitle")} />
           <Stagger className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
             {skillGroups.map((group) => (
               <StaggerItem key={group.label}>

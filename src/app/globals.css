@@ -136,6 +136,15 @@
     scroll-padding-top: 5rem;
   }
 
+  /* Safety net: never allow a stray wide child to create a horizontal
+     scrollbar on narrow phones. `clip` (unlike `hidden`) doesn't create a
+     scroll container, so it won't break sticky/anchored scrolling. */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   /* Section-to-section snap for full-height panels (opt-in per section via
      .snap-section). Enabled on larger screens only — on mobile it fights
      anchor/smooth scrolling and makes panels feel like they "jump". */
@@ -257,6 +266,15 @@
       scroll-snap-align: start;
       scroll-snap-stop: normal;
       min-height: calc(100svh - 5rem);
+    }
+  }
+
+  /* On mobile there is no snap / full-height cue, so stacked sections can blur
+     together. Draw a hairline between consecutive sections to make each
+     boundary legible. (Skips the first section; heroes carry their own rule.) */
+  @media (max-width: 767px) {
+    .snap-section + .snap-section {
+      border-top: 1px solid var(--color-hairline);
     }
   }
 

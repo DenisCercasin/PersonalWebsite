@@ -1,39 +1,63 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
-import { articles } from "@/content/articles";
+import { getProjects, getArticles } from "@/content";
+import { routing } from "@/i18n/routing";
+
+/** Build an absolute URL for a path under a given locale (as-needed prefix). */
+function localizedUrl(locale: string, path: string) {
+  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
+  return `${site.url}${prefix}${path}`;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = site.url;
   const now = new Date();
 
-  const staticRoutes = [
+  const staticPaths = [
     "",
     "/about",
     "/projects",
     "/writing",
     "/experience",
     "/contact",
-  ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
+  ];
 
-  const projectRoutes = projects.map((p) => ({
-    url: `${base}/projects/${p.slug}`,
-    lastModified: now,
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
-  }));
-
-  const articleRoutes = articles.map((a) => ({
-    url: `${base}/writing/${a.slug}`,
+  // Slugs are shared across locales.
+  const projectPaths = getProjects(routing.defaultLocale).map(
+    (p) => `/projects/${p.slug}`,
+  );
+  const articleEntries = getArticles(routing.defaultLocale).map((a) => ({
+    path: `/writing/${a.slug}`,
     lastModified: new Date(a.date),
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...articleRoutes];
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const locale of routing.locales) {
+    for (const path of staticPaths) {
+      entries.push({
+        url: localizedUrl(locale, path),
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: path === "" ? 1 : 0.8,
+      });
+    }
+    for (const path of projectPaths) {
+      entries.push({
+        url: localizedUrl(locale, path),
+        lastModified: now,
+        changeFrequency: "yearly",
+        priority: 0.6,
+      });
+    }
+    for (const { path, lastModified } of articleEntries) {
+      entries.push({
+        url: localizedUrl(locale, path),
+        lastModified,
+        changeFrequency: "yearly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  return entries;
 }

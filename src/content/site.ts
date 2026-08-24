@@ -16,13 +16,15 @@ export const site = {
   availability: "Open to a 6-month internship from January 2027",
 } as const;
 
+// Labels are resolved at render time from the `nav` namespace in messages/*.json
+// (keyed by `key`), so navigation localizes with the rest of the UI.
 export const primaryNav: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
+  { key: "about", href: "/about" },
+  { key: "experience", href: "/experience" },
+  { key: "projects", href: "/projects" },
   // Blog archived for now — restore this link when articles go live again.
-  // { label: "Blog", href: "/writing" },
-  { label: "Contact", href: "/contact" },
+  // { key: "writing", href: "/writing" },
+  { key: "contact", href: "/contact" },
 ];
 
 export const socials: SocialLink[] = [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Send } from "lucide-react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm() {
+  const t = useTranslations("contactForm");
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -23,10 +25,10 @@ export function ContactForm() {
     const message = String(data.get("message") ?? "").trim();
 
     const next: Errors = {};
-    if (!name) next.name = "Please add your name.";
-    if (!email) next.email = "Please add an email address.";
-    else if (!EMAIL_RE.test(email)) next.email = "That email doesn’t look right.";
-    if (!message) next.message = "A short message helps me reply well.";
+    if (!name) next.name = t("errorName");
+    if (!email) next.email = t("errorEmail");
+    else if (!EMAIL_RE.test(email)) next.email = t("errorEmailInvalid");
+    if (!message) next.message = t("errorMessage");
 
     setErrors(next);
     if (Object.keys(next).length > 0) {
@@ -39,7 +41,7 @@ export function ContactForm() {
     // client can send. Swap for a POST to a route handler when a provider exists.
     const body = `${message}\n\n— ${name} (${email})`;
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
-      subject || `Portfolio enquiry from ${name}`,
+      subject || t("subjectFallback", { name }),
     )}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
     setSubmitted(true);
@@ -54,10 +56,9 @@ export function ContactForm() {
         <span className="flex size-11 items-center justify-center rounded-full bg-accent text-paper">
           <Check className="size-5" aria-hidden="true" />
         </span>
-        <h3 className="text-title text-ink">Your message is ready to send.</h3>
+        <h3 className="text-title text-ink">{t("successTitle")}</h3>
         <p className="max-w-md text-body text-ink-soft">
-          I&rsquo;ve opened your email client with everything filled in. If nothing
-          appeared, write to me directly at{" "}
+          {t("successBody")}{" "}
           <a
             href={`mailto:${site.email}`}
             className="link-underline font-medium text-ink"
@@ -73,23 +74,28 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
       <Field
-        label="Name"
+        label={t("name")}
         name="name"
         autoComplete="name"
         error={errors.name}
         required
       />
       <Field
-        label="Email"
+        label={t("email")}
         name="email"
         type="email"
         autoComplete="email"
         error={errors.email}
         required
       />
-      <Field label="Subject" name="subject" autoComplete="off" optional />
       <Field
-        label="Message"
+        label={t("subject")}
+        name="subject"
+        autoComplete="off"
+        optionalLabel={t("optional")}
+      />
+      <Field
+        label={t("message")}
         name="message"
         error={errors.message}
         required
@@ -100,7 +106,7 @@ export function ContactForm() {
           type="submit"
           className="group inline-flex h-12 items-center justify-center gap-2 rounded-[var(--radius-full)] bg-ink px-6 font-medium text-paper transition-colors duration-[var(--animate-duration-base)] hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Send message
+          {t("send")}
           <Send className="size-4 transition-transform duration-[var(--animate-duration-base)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
       </div>
@@ -115,7 +121,8 @@ interface FieldProps {
   autoComplete?: string;
   error?: string;
   required?: boolean;
-  optional?: boolean;
+  /** When set, marks the field optional and shows this label (localized). */
+  optionalLabel?: string;
   multiline?: boolean;
 }
 
@@ -126,7 +133,7 @@ function Field({
   autoComplete,
   error,
   required,
-  optional,
+  optionalLabel,
   multiline,
 }: FieldProps) {
   const id = `field-${name}`;
@@ -143,7 +150,7 @@ function Field({
         className="flex items-baseline justify-between font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"
       >
         {label}
-        {optional && <span className="text-ink-muted">Optional</span>}
+        {optionalLabel && <span className="text-ink-muted">{optionalLabel}</span>}
       </label>
       {multiline ? (
         <textarea

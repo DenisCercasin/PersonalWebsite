@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Article, ArticleCategory } from "@/content/types";
 import { ArticleCard } from "./article-card";
@@ -14,6 +15,7 @@ interface ArticlesExplorerProps {
 type Filter = "All" | ArticleCategory;
 
 export function ArticlesExplorer({ articles }: ArticlesExplorerProps) {
+  const t = useTranslations();
   const reduced = usePrefersReducedMotion();
   const categories = useMemo<Filter[]>(() => {
     const set = new Set<ArticleCategory>(articles.map((a) => a.category));
@@ -30,7 +32,7 @@ export function ArticlesExplorer({ articles }: ArticlesExplorerProps) {
     <div>
       <div
         role="tablist"
-        aria-label="Filter writing by category"
+        aria-label={t("writing.filterLabel")}
         className="flex flex-wrap gap-2"
       >
         {categories.map((cat) => {
@@ -49,7 +51,7 @@ export function ArticlesExplorer({ articles }: ArticlesExplorerProps) {
                   : "border-hairline-strong text-ink-soft hover:border-ink hover:text-ink",
               )}
             >
-              {cat}
+              {cat === "All" ? t("common.filterAll") : t(`categories.${cat}`)}
             </button>
           );
         })}
@@ -65,6 +67,7 @@ export function ArticlesExplorer({ articles }: ArticlesExplorerProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="max-sm:[&:not(:first-child)]:before:mx-auto max-sm:[&:not(:first-child)]:before:block max-sm:[&:not(:first-child)]:before:w-1/2 max-sm:[&:not(:first-child)]:before:border-t max-sm:[&:not(:first-child)]:before:border-dashed max-sm:[&:not(:first-child)]:before:border-ink-muted max-sm:[&:not(:first-child)]:before:content-['']"
             >
               <ArticleCard article={article} variant="row" />
             </motion.div>
@@ -73,7 +76,7 @@ export function ArticlesExplorer({ articles }: ArticlesExplorerProps) {
       </div>
 
       {filtered.length === 0 && (
-        <p className="mt-10 text-body text-ink-soft">Nothing filed here yet.</p>
+        <p className="mt-10 text-body text-ink-soft">{t("writing.empty")}</p>
       )}
     </div>
   );
