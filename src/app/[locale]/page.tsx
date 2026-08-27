@@ -4,7 +4,6 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
-import { CoverImage } from "@/components/media/cover-image";
 import { ProjectCard } from "@/components/cards/project-card";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { CvViewer } from "@/components/experience/cv-viewer";
@@ -65,43 +64,27 @@ export default async function HomePage({
             <AvailabilityBanner text={site.availability} />
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-8 md:mt-10 md:gap-10 lg:grid-cols-12 lg:gap-16">
-            {/* On mobile the portrait leads (order-1) so the hero opens with a
-                face; on lg the words take the left column again (order-1). */}
-            <div className="order-2 flex flex-col justify-center lg:order-1 lg:col-span-7 lg:block">
-              <Reveal delay={0.06}>
-                <h1 className="text-display-1 text-balance">
-                  {t.rich("heroTitle", { br: () => <br /> })}
-                </h1>
-              </Reveal>
-              <Reveal delay={0.12}>
-                <p className="mt-6 max-w-xl text-body-lg text-ink-soft text-pretty">
-                  {t.rich("heroLead", { br: () => <br /> })}
-                </p>
-              </Reveal>
-              <Reveal delay={0.18}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button href="/projects" withArrow>
-                    {t("ctaSeeWork")}
-                  </Button>
-                  <CvViewer file={cvFile} />
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="order-1 lg:order-2 lg:col-span-5">
-              <Reveal delay={0.1}>
-                <div className="relative mx-auto max-w-[220px] sm:max-w-[280px] lg:mx-0 lg:max-w-none">
-                  <CoverImage
-                    src="/images/portrait.jpg"
-                    alt="Portrait of Denis Cercasin."
-                    ratio="4/5"
-                    priority
-                    sizes="(min-width: 1024px) 40vw, 220px"
-                  />
-                </div>
-              </Reveal>
-            </div>
+          {/* Portrait temporarily removed pending a reshoot; the hero copy
+              carries the full width in the meantime. */}
+          <div className="mt-8 flex flex-col justify-center md:mt-10">
+            <Reveal delay={0.06}>
+              <h1 className="text-display-1 text-balance">
+                {t.rich("heroTitle", { br: () => <br /> })}
+              </h1>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="mt-6 max-w-xl text-body-lg text-ink-soft text-pretty">
+                {t.rich("heroLead", { br: () => <br /> })}
+              </p>
+            </Reveal>
+            <Reveal delay={0.18}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Button href="/projects" withArrow>
+                  {t("ctaSeeWork")}
+                </Button>
+                <CvViewer file={cvFile} />
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>

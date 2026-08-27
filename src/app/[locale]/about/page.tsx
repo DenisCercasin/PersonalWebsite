@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeader } from "@/components/ui/section-header";
-import { CoverImage } from "@/components/media/cover-image";
 import { BeyondSlider } from "@/components/about/beyond-slider";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { getAbout, getExperienceContent } from "@/content";
@@ -54,33 +53,20 @@ export default async function AboutPage({
       >
         <Container>
           <SectionHeader eyebrow={t("whoEyebrow")} title={t("whoTitle")} />
-          <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-4">
-              <Reveal>
-                <div className="max-w-[260px] sm:max-w-[300px]">
-                  <CoverImage
-                    src="/images/portrait.jpg"
-                    alt="Portrait of Denis Cercasin."
-                    ratio="4/5"
-                    sizes="(min-width: 1024px) 25vw, 60vw"
-                  />
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="lg:col-span-8">
-              <div className="max-w-2xl space-y-1 text-body leading-relaxed text-ink-soft">
-                {credo.map((line, i) => (
-                  <Reveal as="p" key={line} delay={i * 0.04} className={`italic text-ink ${i === credo.length -1 ? "mb-8" : ""}`}>
-                    {line}
-                  </Reveal>
-                ))}
-                {biography.map((para, i) => (
-                  <Reveal as="p" key={i} delay={(credo.length + i) * 0.04} className="text-pretty">
-                    {para}
-                  </Reveal>
-                ))}
-              </div>
+          {/* Portrait temporarily removed pending a reshoot; the bio carries
+              this section on its own in the meantime. */}
+          <div className="mt-10">
+            <div className="max-w-2xl space-y-1 text-body leading-relaxed text-ink-soft">
+              {credo.map((line, i) => (
+                <Reveal as="p" key={line} delay={i * 0.04} className={`italic text-ink ${i === credo.length -1 ? "mb-8" : ""}`}>
+                  {line}
+                </Reveal>
+              ))}
+              {biography.map((para, i) => (
+                <Reveal as="p" key={i} delay={(credo.length + i) * 0.04} className="text-pretty">
+                  {para}
+                </Reveal>
+              ))}
             </div>
           </div>
         </Container>
